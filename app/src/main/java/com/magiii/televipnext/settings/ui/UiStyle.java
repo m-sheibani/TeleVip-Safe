@@ -59,10 +59,7 @@ public enum UiStyle {
     }
 
     public static UiStyle current() {
-        if (!ConfigPreferences.isInitialized()) {
-            return CLEAN;
-        }
-        return fromId(ConfigPreferences.getInt(Keys.UiStyle));
+        return CLEAN;
     }
 
     public static void setCurrent(UiStyle style) {

@@ -889,26 +889,6 @@ public class SettingsActivity {
         int hMargin = dp(p.usesFloatingChrome ? 12 : 14);
         int bMargin = dp(p.usesFloatingChrome ? 14 : 16);
 
-        LinearLayout appearanceCol = tabContainers[TAB_APPEARANCE];
-        if (appearanceCol != null) {
-            indexingTab = TAB_APPEARANCE;
-            indexingTabTitle = getTabTitle(TAB_APPEARANCE);
-            indexingSectionTitle = Translator.get(Keys.UiStyleSettings);
-            LinearLayout styleCard = UiStyleSectionBuilder.buildCard(context, p, isRtl, this::onUiStyleChanged);
-            String uiStyleExtra = Translator.get(Keys.UiStyleClean) + " "
-                    + Translator.get(Keys.UiStyleLiquidGlass) + " "
-                    + Translator.get(Keys.UiStyleNeonAurora);
-            registerSearchEntry(Keys.UiStyleSettings, styleCard,
-                    Translator.get(Keys.UiStyleSettings),
-                    Translator.getOrDefault(Keys.UiStyleDesc, null),
-                    null, uiStyleExtra);
-            registerSearchEntry(Keys.ChristmasMode, styleCard,
-                    Translator.get(Keys.ChristmasMode),
-                    Translator.getOrDefault(Keys.ChristmasModeDesc, null),
-                    null, "christmas noel xmas snow santa winter holiday giang sinh tuyet");
-            appearanceCol.addView(styleCard, marginLp(hMargin, 0, hMargin, bMargin));
-        }
-
         // Prominent Centralized Vault card at the top of Tools tab
         LinearLayout toolsColTop = tabContainers[TAB_TOOLS];
         if (toolsColTop != null) {

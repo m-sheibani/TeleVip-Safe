@@ -416,30 +416,30 @@ public final class UiDesign {
                     switchDisabledTrack = Color.rgb(228, 231, 236);
                     switchDisabledThumb = Color.rgb(255, 255, 255);
                 } else {
-                    baseBg = Color.rgb(13, 16, 20);
+                    baseBg = Color.rgb(0, 0, 0);
                     glowTopLeft = Color.TRANSPARENT;
                     glowMidRight = Color.TRANSPARENT;
                     glowBottomLeft = Color.TRANSPARENT;
-                    scrimTop = Color.rgb(20, 25, 32);
-                    scrimMid = Color.rgb(20, 25, 32);
+                    scrimTop = Color.rgb(0, 0, 0);
+                    scrimMid = Color.rgb(0, 0, 0);
 
-                    cardFillTop = Color.rgb(22, 27, 34);
-                    cardFillBottom = Color.rgb(22, 27, 34);
+                    cardFillTop = Color.rgb(14, 14, 15);
+                    cardFillBottom = Color.rgb(14, 14, 15);
                     cardBorderTop = Color.argb(22, 255, 255, 255);
                     cardBorderBottom = Color.argb(22, 255, 255, 255);
                     dialogFillTop = cardFillTop;
                     dialogFillBottom = cardFillBottom;
 
-                    pillFillTop = Color.rgb(31, 38, 48);
-                    pillFillBottom = Color.rgb(31, 38, 48);
+                    pillFillTop = Color.rgb(28, 28, 30);
+                    pillFillBottom = Color.rgb(28, 28, 30);
                     pillBorderTop = Color.argb(16, 255, 255, 255);
                     pillBorderBottom = Color.argb(16, 255, 255, 255);
-                    tabThumbFill = Color.rgb(42, 51, 64);
+                    tabThumbFill = Color.rgb(38, 38, 40);
                     tabThumbBorder = Color.argb(24, 255, 255, 255);
 
                     textPrimary = Color.rgb(240, 243, 247);
-                    textSecondary = Color.rgb(139, 149, 165);
-                    textMuted = Color.rgb(104, 115, 133);
+                    textSecondary = Color.rgb(148, 148, 153);
+                    textMuted = Color.rgb(110, 110, 115);
                     textDisabled = Color.argb(122, 240, 243, 247);
                     textDisabledSub = Color.argb(128, 139, 149, 165);
                     accentBlue = Color.rgb(59, 158, 255);
@@ -456,7 +456,7 @@ public final class UiDesign {
                     nativeChipOffBg = Color.argb(24, 139, 149, 165);
                     nativeChipOffBorder = Color.argb(46, 139, 149, 165);
                     nativeChipOffText = Color.rgb(154, 165, 180);
-                    nativeMutedPillBg = Color.rgb(31, 38, 48);
+                    nativeMutedPillBg = Color.rgb(28, 28, 30);
                     restartBadgeBg = Color.argb(34, 245, 158, 11);
                     restartBadgeBorder = Color.argb(80, 245, 158, 11);
                     restartBadgeText = Color.rgb(251, 191, 36);
@@ -465,8 +465,8 @@ public final class UiDesign {
 
                     switchOnStart = Color.rgb(59, 158, 255);
                     switchOnEnd = Color.rgb(59, 158, 255);
-                    switchOff = Color.rgb(48, 57, 70);
-                    switchDisabledTrack = Color.rgb(35, 42, 52);
+                    switchOff = Color.rgb(52, 52, 55);
+                    switchDisabledTrack = Color.rgb(36, 36, 38);
                     switchDisabledThumb = Color.argb(150, 240, 243, 247);
                 }
             }
