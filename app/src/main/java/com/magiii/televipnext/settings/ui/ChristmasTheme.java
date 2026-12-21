@@ -9,7 +9,7 @@ import com.magiii.televipnext.language.Keys;
 import java.util.Calendar;
 
 /**
- * Central seasonal controller for TeleVip Next's Christmas atmosphere.
+ * Central seasonal controller for TeleVip Safe's Christmas atmosphere.
  * Defaults to {@link #MODE_AUTO} (active December 1 through January 5), while allowing users
  * to force it always on ({@link #MODE_ON}) or disable it completely ({@link #MODE_OFF}).
  */
@@ -62,10 +62,7 @@ public final class ChristmasTheme {
     }
 
     public static boolean isActive() {
-        Calendar cal = Calendar.getInstance();
-        int month1Based = cal.get(Calendar.MONTH) + 1;
-        int dayOfMonth = cal.get(Calendar.DAY_OF_MONTH);
-        return isActive(getMode(), month1Based, dayOfMonth);
+        return false;
     }
 
     public static String getModeLabelKey(int mode) {

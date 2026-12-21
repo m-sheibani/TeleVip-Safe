@@ -21,7 +21,7 @@ import com.magiii.televipnext.utils.Utils;
 import java.lang.ref.WeakReference;
 
 /**
- * Presents TeleVip Next Settings as a native Telegram {@code BaseFragment}
+ * Presents TeleVip Safe Settings as a native Telegram {@code BaseFragment}
  * inside {@code ActionBarLayout} using {@link TeleVipFragmentFactory}.
  */
 public class SettingsController {

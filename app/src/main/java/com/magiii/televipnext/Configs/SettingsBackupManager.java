@@ -30,7 +30,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Map;
 
 /**
- * Runtime coordinator for exporting, saving, and atomically restoring portable TeleVip Next
+ * Runtime coordinator for exporting, saving, and atomically restoring portable TeleVip Safe
  * app-wide Settings configurations via {@link SettingsBackupCodec} and {@link ConfigPreferences}.
  */
 public final class SettingsBackupManager {

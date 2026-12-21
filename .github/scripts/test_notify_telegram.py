@@ -115,8 +115,8 @@ class TelegramChangelogTests(unittest.TestCase):
             self.assertIn(f"<code>{sha}</code>", combined)
 
         # Header only in first chunk; footer only in final chunk
-        self.assertIn("TeleVip Next v1.6.0", messages[0])
-        self.assertNotIn("TeleVip Next v1.6.0", messages[-1])
+        self.assertIn("TeleVip Safe v1.6.0", messages[0])
+        self.assertNotIn("TeleVip Safe v1.6.0", messages[-1])
         self.assertIn("GitHub Actions Run", messages[-1])
         self.assertIn("Release", messages[-1])
         self.assertIn("(cont.)</b>", combined)

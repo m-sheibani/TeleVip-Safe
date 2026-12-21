@@ -110,7 +110,7 @@ public final class CreditsSheet {
 
             final LinearLayout content = sheet.content;
             final JSONObject json = loadCreditsData();
-            final String appName = json.optString("name", "TeleVip Next");
+            final String appName = json.optString("name", "TeleVip Safe");
             final String supportBot = json.optString("supportBot", DiagnosticReportBuilder.DEFAULT_SUPPORT_BOT);
             final List<JSONObject> specialThanks = collectSpecialThanks(json.optJSONArray("specialThanks"));
             final Map<String, JSONObject> contributorMeta = collectContributorMeta(json.optJSONObject("contributorMeta"));
@@ -135,13 +135,6 @@ public final class CreditsSheet {
                 // 3a. Compact Identity & Client Environment Card
                 content.addView(buildHeroCard(activity, p, mediumTf, boldTf, appName, tagline, mainHandler, toastView, hideToastHolder));
 
-                // 3b. Updates Card (first options section)
-                View updatesCard = buildUpdatesCard(activity, p, mediumTf, updateListenerHolder);
-                LinearLayout.LayoutParams updatesLp = new LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                updatesLp.topMargin = dp(activity, 12);
-                content.addView(updatesCard, updatesLp);
-
                 // 3c. Experimental Card (only on clients with built-in native equivalents)
                 if (NativeFeatureRegistry.hasAnyForClient(ClientManager.getCurrent())) {
                     View experimentalCard = buildExperimentalCard(activity, p, mediumTf, onSettingsChanged);
@@ -165,15 +158,6 @@ public final class CreditsSheet {
                         ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
                 clientsLp.topMargin = dp(activity, 12);
                 content.addView(clientsCard, clientsLp);
-
-                // 3f. Direct Bug Reporting Card
-                View bugReportCard = buildBugReportCard(
-                        activity, sheet, p, mediumTf, supportBot,
-                        mainHandler, toastView, hideToastHolder);
-                LinearLayout.LayoutParams bugLp = new LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                bugLp.topMargin = dp(activity, 12);
-                content.addView(bugReportCard, bugLp);
 
                 // 3g. Data-driven Credits & Links sections + compact Contributors entry row
                 final FrameLayout contribSlot = new FrameLayout(activity);
@@ -1415,7 +1399,7 @@ public final class CreditsSheet {
         if (obj != null) return obj;
         try {
             return new JSONObject(
-                    "{\"name\":\"TeleVip Next\",\"taglineKey\":\"CreditsTagline\",\"supportBot\":\"@televipnext_bot\",\"sections\":[{\"titleKey\":\"CreditsLinks\",\"icon\":\"telegram\",\"badgeColor\":\"#28A8EA\",\"items\":[{\"nameKey\":\"DeveloperChannel\",\"handle\":\"@televipnext\",\"roleKey\":\"CreditsChannelRole\",\"icon\":\"telegram\",\"avatarBg\":\"#28A8EA\",\"url\":\"https://t.me/televipnext\"},{\"nameKey\":\"CreditsSourceCode\",\"handle\":\"GitHub\",\"roleKey\":\"CreditsSourceCodeRole\",\"icon\":\"code\",\"avatarBg\":\"#34C759\",\"url\":\"https://github.com/doandat943/TeleVip-Next-LSPosed\"}]}],\"contributorMeta\":{\"mustafa1dev\":{\"roleKey\":\"CreditsOriginalAuthorRole\"},\"doandat943\":{\"roleKey\":\"CreditsMaintainerRole\"},\"ronaldiputra09\":{\"lang\":\"id\"},\"riolove1\":{\"lang\":\"ja\"},\"imshiratama\":{\"roleKey\":\"CreditsContributorRole\"}},\"specialThanks\":[{\"name\":\"Crowdboy Web\",\"roleKey\":\"CreditsHelper\",\"avatarBg\":\"#0EA5E9\"},{\"name\":\"CarlosR7\",\"roleKey\":\"CreditsTester\",\"avatarBg\":\"#34C759\"},{\"name\":\"\u5c0f\u56e1\u56e1\",\"roleKey\":\"CreditsIdeas\",\"avatarBg\":\"#AF52DE\"}]}");
+                    "{\"name\":\"TeleVip Safe\",\"taglineKey\":\"CreditsTagline\",\"supportBot\":\"@televipnext_bot\",\"sections\":[{\"titleKey\":\"CreditsLinks\",\"icon\":\"telegram\",\"badgeColor\":\"#28A8EA\",\"items\":[{\"nameKey\":\"CreditsSourceCode\",\"handle\":\"GitHub\",\"roleKey\":\"CreditsSourceCodeRole\",\"icon\":\"code\",\"avatarBg\":\"#34C759\",\"url\":\"https://github.com/m-sheibani/TeleVip-Safe\"}]}],\"contributorMeta\":{\"mustafa1dev\":{\"roleKey\":\"CreditsOriginalAuthorRole\"},\"doandat943\":{\"roleKey\":\"CreditsMaintainerRole\"},\"ronaldiputra09\":{\"lang\":\"id\"},\"riolove1\":{\"lang\":\"ja\"},\"imshiratama\":{\"roleKey\":\"CreditsContributorRole\"}},\"specialThanks\":[{\"name\":\"Crowdboy Web\",\"roleKey\":\"CreditsHelper\",\"avatarBg\":\"#0EA5E9\"},{\"name\":\"CarlosR7\",\"roleKey\":\"CreditsTester\",\"avatarBg\":\"#34C759\"},{\"name\":\"\u5c0f\u56e1\u56e1\",\"roleKey\":\"CreditsIdeas\",\"avatarBg\":\"#AF52DE\"}]}");
         } catch (Throwable ignored) {
             return new JSONObject();
         }

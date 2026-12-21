@@ -1,4 +1,4 @@
-# TeleVip Next
+# TeleVip Safe
 
 <p>
   <img src="https://img.shields.io/badge/Platform-Android%208.1%2B-green" alt="Android 8.1+">
@@ -34,7 +34,7 @@ Take full control of Telegram — more privacy, fewer limits. Free and open-sour
 - **Download Speed Boost** (`Off` / `Fast` / `Ultra`)
 - **Upload Speed Boost**
 - **MTProto Proxy Scraper** — one-tap proxy fetching from `@ProxyMTProto` or custom channel sources, configurable fetch modes/limits, and dead proxy cleanup
-  *(Features already natively built into your client are automatically shown disabled; double-tap them in TeleVip Next settings to jump directly to the client's native option, or unlock them under **Credits → Experimental**)*
+  *(Features already natively built into your client are automatically shown disabled; double-tap them in TeleVip Safe settings to jump directly to the client's native option, or unlock them under **Credits → Experimental**)*
 
 ### 📸 Media & Stories
 - **Disable Stories**
@@ -46,7 +46,7 @@ Take full control of Telegram — more privacy, fewer limits. Free and open-sour
 
 ### 🎨 UI & Customization
 - **Interface Styles & Seasonal Christmas Atmosphere** — switch between `Clean`, `Liquid Glass`, and `Neon Aurora`, plus seasonal Christmas visuals (Santa-hat Ghost, 2-layer snowfall, twinkling fairy lights & holiday charms with `Auto` / `On` / `Off` control)
-- **Pull-to-Search** — pull down anywhere in TeleVip Next Settings for instant cross-tab search
+- **Pull-to-Search** — pull down anywhere in TeleVip Safe Settings for instant cross-tab search
 - **Hide Pinned Messages** banner
 - **Per-Slot Bottom Bar Tabs** (customize or hide Contacts, Calls/Settings, News Feed, and Profile tabs)
 - **Mutual Contact Badge** across chats, contacts, and profiles
@@ -108,18 +108,18 @@ Take full control of Telegram — more privacy, fewer limits. Free and open-sour
 | **Turrit** | `org.telegram.group` | Up to `v1.9.0.5.0` |
 | **XPlus** | `com.xplus.messenger` | Up to `v13.3.2` |
 
-> Note: TeleVip Next automatically adapts to obfuscated and updated Telegram builds — keeping all 21 official and third-party clients working smoothly across updates.
+> Note: TeleVip Safe automatically adapts to obfuscated and updated Telegram builds — keeping all 21 official and third-party clients working smoothly across updates.
 
 ---
 
 ## 📦 Installation
 
 1. Install **LSPosed / Vector** (Xposed framework).
-2. Install **TeleVip Next** (`com.magiii.televipnext`).
+2. Install **TeleVip Safe** (`com.magiii.televipnext`).
    - *If you previously used legacy `com.my.televip`, uninstall it first to avoid duplicate hooks.*
-3. Open **LSPosed Manager** → **Modules** → enable **TeleVip Next**.
+3. Open **LSPosed Manager** → **Modules** → enable **TeleVip Safe**.
 4. Select your Telegram client(s) in the module scope and force-stop/relaunch Telegram.
-5. Open Telegram **Settings** to access **TeleVip Next** settings.
+5. Open Telegram **Settings** to access **TeleVip Safe** settings.
 
 ---
 

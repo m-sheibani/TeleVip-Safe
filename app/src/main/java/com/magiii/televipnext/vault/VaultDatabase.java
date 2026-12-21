@@ -20,7 +20,7 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Unified WAL-enabled SQLite database for TeleVip Next's Centralized Vault
+ * Unified WAL-enabled SQLite database for TeleVip Safe's Centralized Vault
  * ({@code TeleVip/vault/vault.db}).
  * <p>
  * Stores all private/sensitive archived data cleanly in normalized tables:

@@ -38,9 +38,9 @@ def _build_header_and_footer(
     release_url = f"https://github.com/{repo}/releases/tag/{ref_name}" if ref_type == "tag" else ""
 
     if ref_type == "tag":
-        header = f"👻 <b>TeleVip Next {html.escape(ref_name)}</b> (<code>{html.escape(sha)}</code>)"
+        header = f"👻 <b>TeleVip Safe {html.escape(ref_name)}</b> (<code>{html.escape(sha)}</code>)"
     else:
-        header = f"👻 <b>TeleVip Next Build</b> (<code>{html.escape(ref_name)}</code> @ <code>{html.escape(sha)}</code>)"
+        header = f"👻 <b>TeleVip Safe Build</b> (<code>{html.escape(ref_name)}</code> @ <code>{html.escape(sha)}</code>)"
 
     footer = f'\n\n<a href="{html.escape(run_url)}">GitHub Actions Run</a>'
     if release_url:
@@ -203,7 +203,7 @@ def main() -> int:
 
     safe_ref = "".join(ch if ch.isalnum() or ch in "._-" else "-" for ch in ref_name)
     with tempfile.TemporaryDirectory() as tmp:
-        apk_upload = Path(tmp) / f"TeleVip-Next-{safe_ref}-{sha}.apk"
+        apk_upload = Path(tmp) / f"TeleVip-Safe-{safe_ref}-{sha}.apk"
         shutil.copy2(apk_src, apk_upload)
 
         if (

@@ -166,7 +166,7 @@ public final class UpdateReleaseDialog {
             }
 
             final boolean[] installTriggered = {false};
-            String title = !TextUtils.isEmpty(tag) ? ("TeleVip Next " + tag) : "TeleVip Next";
+            String title = !TextUtils.isEmpty(tag) ? ("TeleVip Safe " + tag) : "TeleVip Safe";
 
             Dialog dialog = new UiDialog.Builder(activity)
                     .setShowBrandEmblem(true)

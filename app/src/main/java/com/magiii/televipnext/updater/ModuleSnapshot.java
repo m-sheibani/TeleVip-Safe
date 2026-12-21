@@ -10,7 +10,7 @@ import com.magiii.televipnext.BuildConfig;
 import java.io.File;
 
 /**
- * Immutable snapshot of the TeleVip Next module APK as observed from inside a host Telegram process.
+ * Immutable snapshot of the TeleVip Safe module APK as observed from inside a host Telegram process.
  * Compares a startup baseline against current state to detect real APK replacements
  * (in-app updates and {@code adb install -r} dev rebuilds) without false positives when
  * the user cancels the system installer.

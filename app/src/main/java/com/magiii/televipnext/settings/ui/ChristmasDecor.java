@@ -577,7 +577,7 @@ public final class ChristmasDecor {
     }
 
     /**
-     * Bespoke trailing festive charm vignette for the "TeleVip Next" entry row inside
+     * Bespoke trailing festive charm vignette for the "TeleVip Safe" entry row inside
      * Telegram's native Settings list: frosted pill containing a striped peppermint candy cane,
      * decorated mini Christmas tree, ribboned gift box, and softly twinkling crystal snowflake.
      */

@@ -276,8 +276,7 @@ public class ConfigManager {
         messageFilters = bindNative(new ConfigItem(ConfigItem.TEXT, Keys.MessageFilters, MessageFilterConfig.isEnabled(), MessageFilterHooks::init));
         items.add(messageFilters);
 
-        translatorProvider = bindNative(new ConfigItem(ConfigItem.TEXT, Keys.TranslatorProvider, TranslatorConfig.isEnabled(), TranslatorHooks::init));
-        items.add(translatorProvider);
+        translatorProvider = bindNative(new ConfigItem(ConfigItem.TEXT, Keys.TranslatorProvider, false, null));
 
         items.add(shadows);
 
@@ -455,9 +454,6 @@ public class ConfigManager {
         if (!ConfigPreferences.contains(Keys.AutoUpdateCheck)) {
             ConfigPreferences.putBoolean(Keys.AutoUpdateCheck, true);
         }
-
-        btnChannel = new ConfigItem(ConfigItem.TEXT, Keys.DeveloperChannel);
-        items.add(btnChannel);
 
         items.add(shadows);
 
@@ -917,9 +913,6 @@ public class ConfigManager {
             }
             if (messageFilters != null && !messageFilters.isNativeBuiltIn()) {
                 MessageFilterHooks.init();
-            }
-            if (translatorProvider != null && !translatorProvider.isNativeBuiltIn()) {
-                TranslatorHooks.init();
             }
             if (MediaFileSizeConfig.isEnabled()) {
                 ShowMediaFileSize.init();

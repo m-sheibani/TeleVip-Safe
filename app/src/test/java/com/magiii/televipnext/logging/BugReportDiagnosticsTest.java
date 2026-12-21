@@ -246,7 +246,7 @@ public class BugReportDiagnosticsTest {
         assertFalse(fullNoLogs.contains("[Recent Warnings, Errors & Crashes"));
 
         String caption = DiagnosticReportBuilder.buildAttachmentCaption(snap, true, true);
-        assertTrue(caption.contains("TeleVip Next — Bug Report"));
+        assertTrue(caption.contains("TeleVip Safe — Bug Report"));
         assertTrue(caption.contains("• Module: v1.4.2 (142)"));
         assertTrue(caption.contains("• Framework: Vector v1.2.0 (120) · API 102"));
         assertTrue(caption.contains("• Client: Nekogram v13.4.1"));

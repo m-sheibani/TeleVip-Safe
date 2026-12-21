@@ -47,7 +47,7 @@ import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
- * Self-contained bottom sheet for exporting and restoring portable TeleVip Next app-wide
+ * Self-contained bottom sheet for exporting and restoring portable TeleVip Safe app-wide
  * Settings configurations via {@code .json} files or clipboard JSON with a full Import Preview
  * and Merge vs. Reset &amp; Apply selector.
  */

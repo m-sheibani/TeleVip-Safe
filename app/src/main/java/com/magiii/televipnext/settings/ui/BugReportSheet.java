@@ -568,7 +568,7 @@ final class BugReportSheet {
                         Intent share = new Intent(Intent.ACTION_SEND);
                         share.setType("text/plain");
                         share.putExtra(Intent.EXTRA_STREAM, exported.contentUri);
-                        share.putExtra(Intent.EXTRA_SUBJECT, "TeleVip Next Bug Report");
+                        share.putExtra(Intent.EXTRA_SUBJECT, "TeleVip Safe Bug Report");
                         share.putExtra(Intent.EXTRA_TEXT, caption);
                         share.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
                         String pkg = !TextUtils.isEmpty(Utils.pkgName) ? Utils.pkgName : activity.getPackageName();

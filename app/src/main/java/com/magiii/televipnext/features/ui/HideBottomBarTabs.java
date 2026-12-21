@@ -303,7 +303,7 @@ public class HideBottomBarTabs {
 
     /**
      * Hooks MainTabsActivity, ViewPagerActivityPagerLayout, and DialogsActivity's 3-dot ItemOptions
-     * menu to hide selected bottom navigation tabs without locking out Settings or TeleVip Next.
+     * menu to hide selected bottom navigation tabs without locking out Settings or TeleVip Safe.
      */
     public static void init() {
         EnableNewsFeed.init();

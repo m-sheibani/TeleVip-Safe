@@ -98,7 +98,7 @@ def main() -> int:
             f"Full repository & source: https://github.com/{source_repo}"
         )
 
-        upload_apk = tmp_dir / f"TeleVip-Next-{xtag}.apk"
+        upload_apk = tmp_dir / f"TeleVip-Safe-{xtag}.apk"
         shutil.copy2(SIGNED_APK_PATH, upload_apk)
         subprocess.run(
             [

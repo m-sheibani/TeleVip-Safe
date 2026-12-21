@@ -327,7 +327,7 @@ public class ConfigItemNativeOverrideTest {
             assertFalse("Expected quick-enable unsupported for multi-mode " + client, target.nativeConfigBinding.supportsEnable());
         }
 
-        // Automatic / always-on clients and official Telegram stay active in TeleVip Next (not native-locked)
+        // Automatic / always-on clients and official Telegram stay active in TeleVip Safe (not native-locked)
         ClientManager.Client[] activeClients = {
                 ClientManager.Client.Telegram,
                 ClientManager.Client.TelegramWeb,

@@ -34,7 +34,7 @@ import com.magiii.televipnext.language.Translator;
 import com.magiii.televipnext.virtuals.tgnet.TelegramChannelClient;
 
 /**
- * Full-screen first-run Welcome & notice screen inside TeleVip Next Settings.
+ * Full-screen first-run Welcome & notice screen inside TeleVip Safe Settings.
  * Displays concise privacy, disclaimer, and quick-tip notices alongside an optional,
  * pre-checked {@code @televipnext} channel join toggle so users are never forced to join
  * before continuing into Settings.
@@ -77,7 +77,7 @@ public final class WelcomeGate {
     private boolean destroyed = false;
 
     public static boolean shouldShowGate() {
-        return !ConfigPreferences.getBoolean(PREF_JOIN_DISMISSED);
+        return false;
     }
 
     static ContinueAction resolveContinueAction(boolean joinOptIn, boolean alreadyMember) {
@@ -155,7 +155,7 @@ public final class WelcomeGate {
         contentWrap.addView(emblem, emblemLp);
 
         TextView titleTv = new TextView(context);
-        titleTv.setText("TeleVip Next");
+        titleTv.setText("TeleVip Safe");
         titleTv.setTextColor(p.textPrimary);
         titleTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 24f);
         titleTv.setTypeface(boldTf);
@@ -718,7 +718,7 @@ public final class WelcomeGate {
     }
 
     /**
-     * Smooth animated circular checkbox drawn directly on Canvas so it matches TeleVip Next's
+     * Smooth animated circular checkbox drawn directly on Canvas so it matches TeleVip Safe's
      * self-contained UI primitives without relying on module R.drawable resources.
      */
     private static final class CircleCheckboxView extends View {

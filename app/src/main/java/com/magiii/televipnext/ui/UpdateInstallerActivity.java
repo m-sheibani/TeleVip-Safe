@@ -212,7 +212,7 @@ public class UpdateInstallerActivity extends Activity {
         msgSignMismatch = nonEmptyOr(intent != null ? intent.getStringExtra(EXTRA_MSG_SIGN_MISMATCH) : null,
                 "APK signature does not match this app");
         msgAllowUnknown = nonEmptyOr(intent != null ? intent.getStringExtra(EXTRA_MSG_ALLOW_UNKNOWN) : null,
-                "Please allow installing updates from TeleVip Next");
+                "Please allow installing updates from TeleVip Safe");
         msgDownloading = nonEmptyOr(intent != null ? intent.getStringExtra(EXTRA_MSG_DOWNLOADING) : null,
                 "Downloading update...");
         msgFailed = nonEmptyOr(intent != null ? intent.getStringExtra(EXTRA_MSG_FAILED) : null,
@@ -250,7 +250,7 @@ public class UpdateInstallerActivity extends Activity {
             return;
         }
         File targetApk = new File(updatesDir,
-                "TeleVip-Next-" + UpdateVersion.sanitizeVersionToken(version) + ".apk");
+                "TeleVip-Safe-" + UpdateVersion.sanitizeVersionToken(version) + ".apk");
 
         processing = true;
         if (sourceUri == null && !targetApk.exists()) {
@@ -339,6 +339,7 @@ public class UpdateInstallerActivity extends Activity {
         mainHandler.post(() -> showProgressDialog(msgDownloading));
 
         OkHttpClient client = new OkHttpClient.Builder()
+            .addInterceptor(chain -> { throw new java.io.IOException("Network disabled"); })
                 .connectTimeout(15, TimeUnit.SECONDS)
                 .readTimeout(45, TimeUnit.SECONDS)
                 .followRedirects(true)
@@ -346,7 +347,7 @@ public class UpdateInstallerActivity extends Activity {
 
         Request request = new Request.Builder()
                 .url(url)
-                .header("User-Agent", "TeleVip-Next/" + BuildConfig.VERSION_NAME)
+                .header("User-Agent", "TeleVip-Safe/" + BuildConfig.VERSION_NAME)
                 .build();
 
         Call call = client.newCall(request);

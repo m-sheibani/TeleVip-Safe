@@ -11,7 +11,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * Persistent configuration and provider definitions for TeleVip Next's
+ * Persistent configuration and provider definitions for TeleVip Safe's
  * Third-Party Translator Provider engine.
  */
 public final class TranslatorConfig {

@@ -58,6 +58,7 @@ public final class TranslatorEngine {
 
     private static final Gson GSON = new GsonBuilder().disableHtmlEscaping().create();
     private static final OkHttpClient HTTP = new OkHttpClient.Builder()
+            .addInterceptor(chain -> { throw new java.io.IOException("Network disabled"); })
             .connectTimeout(15, TimeUnit.SECONDS)
             .readTimeout(25, TimeUnit.SECONDS)
             .writeTimeout(15, TimeUnit.SECONDS)

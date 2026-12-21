@@ -224,7 +224,7 @@ public final class DiagnosticReportBuilder {
         if (snap == null) return "";
         StringBuilder sb = new StringBuilder();
         sb.append("==========================================\n");
-        sb.append("  TeleVip Next — Diagnostic Report\n");
+        sb.append("  TeleVip Safe — Diagnostic Report\n");
         sb.append("==========================================\n");
         appendAlignedLine(sb, "Generated",
                 new SimpleDateFormat("yyyy-MM-dd HH:mm:ss Z", Locale.US).format(new Date()));
@@ -406,9 +406,9 @@ public final class DiagnosticReportBuilder {
             EnvironmentSnapshot snap,
             boolean includeFeatures,
             boolean includeLogs) {
-        if (snap == null) return "🐞 TeleVip Next — Bug Report";
+        if (snap == null) return "🐞 TeleVip Safe — Bug Report";
         StringBuilder sb = new StringBuilder();
-        sb.append("🐞 TeleVip Next — Bug Report\n\n");
+        sb.append("🐞 TeleVip Safe — Bug Report\n\n");
         sb.append("• Module: ").append(snap.moduleVersion).append('\n');
         if (!snap.xposedBackend.isEmpty()) {
             sb.append("• Framework: ").append(snap.xposedBackend).append('\n');

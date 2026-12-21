@@ -1,5 +1,5 @@
 {
-  "name": "TeleVip Next",
+  "name": "TeleVip Safe",
   "taglineKey": "CreditsTagline",
   "supportBot": "@televipnext_bot",
   "sections": [
@@ -9,20 +9,12 @@
       "badgeColor": "#28A8EA",
       "items": [
         {
-          "nameKey": "DeveloperChannel",
-          "handle": "@televipnext",
-          "roleKey": "CreditsChannelRole",
-          "icon": "telegram",
-          "avatarBg": "#28A8EA",
-          "url": "https://t.me/televipnext"
-        },
-        {
           "nameKey": "CreditsSourceCode",
           "handle": "GitHub",
           "roleKey": "CreditsSourceCodeRole",
           "icon": "code",
           "avatarBg": "#34C759",
-          "url": "https://github.com/doandat943/TeleVip-Next-LSPosed"
+          "url": "https://github.com/m-sheibani/TeleVip-Safe"
         }
       ]
     }

@@ -21,7 +21,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Pure-Java portable export/import codec for TeleVip Next app-wide Settings configurations.
+ * Pure-Java portable export/import codec for TeleVip Safe app-wide Settings configurations.
  * <p>
  * Strict architectural boundary:
  * <ul>

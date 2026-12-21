@@ -21,7 +21,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * Persistent configuration, rule models, Anti-AD presets, and JSON Import/Export
- * for TeleVip Next's Message Filters engine.
+ * for TeleVip Safe's Message Filters engine.
  */
 public final class MessageFilterConfig {
 
@@ -426,7 +426,7 @@ public final class MessageFilterConfig {
         }
     }
 
-    /** Portable TeleVip Next JSON payload exported and imported symmetrically. */
+    /** Portable TeleVip Safe JSON payload exported and imported symmetrically. */
     public static final class ExportPayload {
         public int version = 1;
         public List<ExportRule> rules = new ArrayList<>();
@@ -781,7 +781,7 @@ public final class MessageFilterConfig {
     }
 
     /**
-     * Imports TeleVip Next JSON (rules, shadow bans, and chat/rule exclusions) into {@code targetState}.
+     * Imports TeleVip Safe JSON (rules, shadow bans, and chat/rule exclusions) into {@code targetState}.
      * Non-TeleVip, non-JSON, and malformed JSON payloads are rejected cleanly without modifying {@code targetState}.
      */
     public static ImportResult importIntoState(State targetState, String rawJson) {

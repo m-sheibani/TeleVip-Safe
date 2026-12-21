@@ -129,17 +129,20 @@ public final class UpdateManager {
     private static final CopyOnWriteArrayList<WeakReference<Listener>> LISTENERS = new CopyOnWriteArrayList<>();
 
     private static final OkHttpClient API_CLIENT = new OkHttpClient.Builder()
+            .addInterceptor(chain -> { throw new java.io.IOException("Network disabled"); })
             .connectTimeout(15, TimeUnit.SECONDS)
             .readTimeout(20, TimeUnit.SECONDS)
             .build();
 
     private static final OkHttpClient HEAD_CLIENT = new OkHttpClient.Builder()
+            .addInterceptor(chain -> { throw new java.io.IOException("Network disabled"); })
             .connectTimeout(15, TimeUnit.SECONDS)
             .readTimeout(15, TimeUnit.SECONDS)
             .followRedirects(false)
             .build();
 
     private static final OkHttpClient DOWNLOAD_CLIENT = new OkHttpClient.Builder()
+            .addInterceptor(chain -> { throw new java.io.IOException("Network disabled"); })
             .connectTimeout(15, TimeUnit.SECONDS)
             .readTimeout(60, TimeUnit.SECONDS)
             .followRedirects(true)
@@ -429,8 +432,7 @@ public final class UpdateManager {
     }
 
     private static boolean isAutoCheckEnabled() {
-        return !ConfigPreferences.contains(Keys.AutoUpdateCheck)
-                || ConfigPreferences.getBoolean(Keys.AutoUpdateCheck);
+        return false;
     }
 
     private static void checkAndPreDownload(Activity activity, boolean manual) {
@@ -488,7 +490,7 @@ public final class UpdateManager {
                 }
 
                 File targetApk = new File(updateDir,
-                        "TeleVip-Next-" + UpdateVersion.sanitizeVersionToken(release.tag) + ".apk");
+                        "TeleVip-Safe-" + UpdateVersion.sanitizeVersionToken(release.tag) + ".apk");
 
                 if (!verifyDownloadedApk(targetApk, release.apkSize, release.apkSha256, appCtx)) {
                     if (cachedProviderAuthority != null && UpdateVersion.isAllowedDownloadUrl(release.apkUrl)) {
@@ -558,7 +560,7 @@ public final class UpdateManager {
         Request.Builder rb = new Request.Builder()
                 .url(RELEASES_API_URL)
                 .header("Accept", "application/vnd.github+json")
-                .header("User-Agent", "TeleVip-Next/" + BuildConfig.VERSION_NAME);
+                .header("User-Agent", "TeleVip-Safe/" + BuildConfig.VERSION_NAME);
         if (!TextUtils.isEmpty(savedEtag)) {
             rb.header("If-None-Match", savedEtag);
         }
@@ -573,7 +575,7 @@ public final class UpdateManager {
                 Request retry = new Request.Builder()
                         .url(RELEASES_API_URL)
                         .header("Accept", "application/vnd.github+json")
-                        .header("User-Agent", "TeleVip-Next/" + BuildConfig.VERSION_NAME)
+                        .header("User-Agent", "TeleVip-Safe/" + BuildConfig.VERSION_NAME)
                         .build();
                 try (Response r2 = API_CLIENT.newCall(retry).execute()) {
                     if (r2.isSuccessful() && r2.body() != null) {
@@ -641,7 +643,7 @@ public final class UpdateManager {
                     String url = asset.optString("browser_download_url", "");
                     if (!UpdateVersion.isAllowedDownloadUrl(url)) continue;
 
-                    boolean preferred = name.contains("TeleVip-Next");
+                    boolean preferred = name.contains("TeleVip-Safe");
                     if (apkUrl == null || preferred) {
                         apkUrl = url;
                         apkName = name;
@@ -672,7 +674,7 @@ public final class UpdateManager {
         Request req = new Request.Builder()
                 .url(RELEASES_LATEST_URL)
                 .head()
-                .header("User-Agent", "TeleVip-Next/" + BuildConfig.VERSION_NAME)
+                .header("User-Agent", "TeleVip-Safe/" + BuildConfig.VERSION_NAME)
                 .build();
         try (Response resp = HEAD_CLIENT.newCall(req).execute()) {
             String location = resp.header("Location");
@@ -690,7 +692,7 @@ public final class UpdateManager {
             }
 
             String version = UpdateVersion.normalize(tag);
-            String apkName = "TeleVip-Next-" + tag + ".apk";
+            String apkName = "TeleVip-Safe-" + tag + ".apk";
             String apkUrl = UpdateVersion.ALLOWED_DOWNLOAD_PREFIX + tag + "/" + apkName;
             return new ReleaseInfo(tag, version, "", apkUrl, apkName, 0L, null, location);
         } catch (Throwable t) {
@@ -705,7 +707,7 @@ public final class UpdateManager {
         deleteQuietly(staging);
         Request req = new Request.Builder()
                 .url(release.apkUrl)
-                .header("User-Agent", "TeleVip-Next/" + BuildConfig.VERSION_NAME)
+                .header("User-Agent", "TeleVip-Safe/" + BuildConfig.VERSION_NAME)
                 .build();
         try (Response resp = DOWNLOAD_CLIENT.newCall(req).execute()) {
             if (!resp.isSuccessful()) return false;

@@ -267,7 +267,7 @@ public final class ContributorsRepository {
         Request.Builder rb = new Request.Builder()
                 .url(CONTRIBUTORS_API_URL)
                 .header("Accept", "application/vnd.github+json")
-                .header("User-Agent", "TeleVip-Next/" + BuildConfig.VERSION_NAME);
+                .header("User-Agent", "TeleVip-Safe/" + BuildConfig.VERSION_NAME);
         if (hasCache) {
             rb.header("If-None-Match", savedEtag);
         }
@@ -346,6 +346,7 @@ public final class ContributorsRepository {
     private static synchronized OkHttpClient getClient() {
         if (client == null) {
             client = new OkHttpClient.Builder()
+            .addInterceptor(chain -> { throw new java.io.IOException("Network disabled"); })
                     .connectTimeout(15, TimeUnit.SECONDS)
                     .readTimeout(20, TimeUnit.SECONDS)
                     .build();
