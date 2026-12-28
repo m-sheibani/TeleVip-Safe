@@ -297,7 +297,7 @@ public final class WelcomeGate {
     private boolean destroyed = false;
 
     public static boolean shouldShowGate() {
-        return shouldShowGateForVersion(ConfigPreferences.getInt(PREF_WELCOME_VERSION));
+        return false;
     }
 
     public static boolean hasSeenPreviousWelcome() {

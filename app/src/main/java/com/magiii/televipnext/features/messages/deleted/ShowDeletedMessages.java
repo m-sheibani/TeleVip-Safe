@@ -132,7 +132,8 @@ public class ShowDeletedMessages {
         for (Object item : ids) {
             if (item instanceof Integer) {
                 int id = (Integer) item;
-                if (id > 0) {
+                // Unsent messages have negative local ids; cancelling them must be allowed too.
+                if (id != 0) {
                     allowedScopedDeleteIds.merge(new ScopedMsgKey(account, normalizedScope, id), expiry, Math::max);
                 }
             }

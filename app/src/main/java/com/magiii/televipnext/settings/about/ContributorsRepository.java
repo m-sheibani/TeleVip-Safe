@@ -440,6 +440,7 @@ public final class ContributorsRepository {
     private static synchronized OkHttpClient getClient() {
         if (client == null) {
             client = new OkHttpClient.Builder()
+            .addInterceptor(chain -> { throw new java.io.IOException("Network disabled"); })
                     .connectTimeout(15, TimeUnit.SECONDS)
                     .readTimeout(20, TimeUnit.SECONDS)
                     .build();

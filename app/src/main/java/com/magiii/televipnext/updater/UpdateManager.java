@@ -542,9 +542,7 @@ public final class UpdateManager {
     }
 
     private static boolean isAutoCheckEnabled() {
-        return isAutoCheckEnabled(
-                ConfigPreferences.contains(Keys.AutoUpdateCheck),
-                ConfigPreferences.getBoolean(Keys.AutoUpdateCheck));
+        return false;
     }
 
     static boolean isAutoCheckEnabled(boolean hasPreference, boolean preferenceValue) {

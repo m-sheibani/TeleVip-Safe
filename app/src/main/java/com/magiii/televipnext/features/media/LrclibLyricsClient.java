@@ -78,6 +78,7 @@ public final class LrclibLyricsClient {
     private LrclibLyricsClient() {}
 
     public static LyricsResult lookupBlocking(String title, String artist) {
+        if (Boolean.TRUE) return null; // offline
         String q = buildQuery(title, artist);
         if (q.isEmpty()) return null;
         String cacheKey = q.toLowerCase(Locale.ROOT);

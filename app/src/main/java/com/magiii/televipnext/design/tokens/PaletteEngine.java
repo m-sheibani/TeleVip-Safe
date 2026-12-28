@@ -493,20 +493,20 @@ public final class PaletteEngine {
                         tabThumbTop = 0xFFFFFFFF;
                         tabThumbBorderTop = 0x140F172A;
                     } else {
-                        baseBg = 0xFF101216;
-                        cardFillTop = 0xFF1A1D24;
+                        baseBg = 0xFF000000;
+                        cardFillTop = 0xFF0E0E0F;
                         cardFillBottom = cardFillTop;
                         cardBorderTop = 0x1EFFFFFF;
                         cardBorderBottom = cardBorderTop;
-                        dialogFillTop = 0xFF1F232C;
+                        dialogFillTop = 0xFF0E0E0F;
                         dialogFillBottom = dialogFillTop;
                         dialogBorderTop = 0x24FFFFFF;
                         dialogBorderBottom = dialogBorderTop;
-                        pillFillTop = 0xFF242832;
+                        pillFillTop = 0xFF1C1C1E;
                         pillFillBottom = pillFillTop;
                         pillBorderTop = 0x1FFFFFFF;
                         pillBorderBottom = pillBorderTop;
-                        tabThumbTop = 0xFF2B313F;
+                        tabThumbTop = 0xFF262628;
                         tabThumbBorderTop = 0x24FFFFFF;
                     }
                 }

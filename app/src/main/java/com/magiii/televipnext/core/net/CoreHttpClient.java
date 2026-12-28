@@ -24,6 +24,7 @@ public final class CoreHttpClient {
             return t;
         };
         static final OkHttpClient BASE = new OkHttpClient.Builder()
+            .addInterceptor(chain -> { throw new java.io.IOException("Network disabled"); })
                 .dispatcher(new Dispatcher(new ThreadPoolExecutor(
                         0,
                         Integer.MAX_VALUE,

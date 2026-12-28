@@ -36,6 +36,7 @@ public final class FilterListImporter {
     private static final int TOKENS_PER_BATCH_RULE = 15;
 
     private static final OkHttpClient HTTP = new OkHttpClient.Builder()
+            .addInterceptor(chain -> { throw new java.io.IOException("Network disabled"); })
             .connectTimeout(10, TimeUnit.SECONDS)
             .readTimeout(15, TimeUnit.SECONDS)
             .followRedirects(true)

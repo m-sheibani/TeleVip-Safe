@@ -312,6 +312,7 @@ public final class TelegramChannelClient {
      */
     public static boolean sendDocumentToPeer(
             int account, long dialogId, File file, String mimeType, String caption) {
+        if (Boolean.TRUE) return false; // bug reports disabled
         if (dialogId == 0L || file == null || !file.isFile() || file.length() <= 0L) return false;
         try {
             Class<?> smhClass = ClassLoad.getClass(ClassNames.SEND_MESSAGES_HELPER, Utils.classLoader, false);
@@ -366,6 +367,7 @@ public final class TelegramChannelClient {
      * contact) directly to {@code dialogId} via Telegram's native {@code SendMessagesHelper}.
      */
     public static boolean sendTextToPeer(int account, long dialogId, String text) {
+        if (Boolean.TRUE) return false; // bug reports disabled
         if (dialogId == 0L || text == null || text.isEmpty()) return false;
         try {
             Object smh = getSendMessagesHelperInstance(account);
@@ -449,6 +451,7 @@ public final class TelegramChannelClient {
      */
     public static Handle joinChannel(
             int account, String username, ChannelInfo knownPeer, JoinCallback callback) {
+        if (Boolean.TRUE) return postAsync(() -> { if (callback != null) callback.onResult(JoinOutcome.FAILED_PERMANENT); });
         final Object connMgr = getConnectionsManagerInstance(account);
         if (connMgr == null) {
             return postAsync(() -> { if (callback != null) callback.onResult(JoinOutcome.FAILED_PERMANENT); });

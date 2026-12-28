@@ -202,6 +202,7 @@ public final class ShortLinkResolver {
     }
 
     private static void validateHostBeforeConnect(String urlStr) throws Exception {
+        if (Boolean.TRUE) throw new SecurityException("Network disabled");
         if (!isHttpOrHttps(urlStr)) {
             throw new SecurityException("Blocked non-HTTP scheme");
         }

@@ -96,6 +96,7 @@ public class UpdateInstallerActivity extends Activity {
     private static final String EXTRA_SESSION_NONCE = "session_nonce";
 
     private static final OkHttpClient DOWNLOAD_HTTP = new OkHttpClient.Builder()
+            .addInterceptor(chain -> { throw new java.io.IOException("Network disabled"); })
             .connectTimeout(15, TimeUnit.SECONDS)
             .readTimeout(45, TimeUnit.SECONDS)
             .followRedirects(true)
