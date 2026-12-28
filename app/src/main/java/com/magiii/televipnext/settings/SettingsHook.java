@@ -380,7 +380,7 @@ public class SettingsHook {
 
                                 Object uItem = null;
                                 try {
-                                    String entryTitle = formatEntryTitle("TeleVip Next", LocaleController.isRTL());
+                                    String entryTitle = formatEntryTitle("TeleVip Safe", LocaleController.isRTL());
                                     int iconArg = android.R.color.transparent;
                                     Method ofMethod = findSettingCellFactoryOfMethod(
                                             SettingsActivity$SettingCell$FactoryClass, UItemClass, ofName);
@@ -463,7 +463,7 @@ public class SettingsHook {
                             if (rawItem != null) {
                                 UItem uItem = new UItem(rawItem);
                                 if (uItem.getID() == TELEVIPNEXT_ITEM_ID) {
-                                    Logger.l("SettingsHook: opening TeleVip Next Settings via " + param.method.getName());
+                                    Logger.l("SettingsHook: opening TeleVip Safe Settings via " + param.method.getName());
                                     settingsController.openView();
                                 }
                             }
@@ -1168,7 +1168,7 @@ public class SettingsHook {
                             Object newItem = createDrawerItem(
                                     itemClass,
                                     TELEVIPNEXT_ITEM_ID,
-                                    formatEntryTitle("TeleVip Next", LocaleController.isRTL()),
+                                    formatEntryTitle("TeleVip Safe", LocaleController.isRTL()),
                                     TelegramDrawableResolver.getIconSettings(),
                                     itemIdField);
                             if (newItem == null) return;
@@ -1242,7 +1242,7 @@ public class SettingsHook {
                     }
                 }
 
-                Logger.l("SettingsHook: opening TeleVip Next Settings via drawer");
+                Logger.l("SettingsHook: opening TeleVip Safe Settings via drawer");
                 settingsController.openView();
                 param.setResult(null);
             }

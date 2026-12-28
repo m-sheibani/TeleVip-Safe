@@ -23,7 +23,7 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 /**
- * Injects the TeleVip Next entry banner into Classic {@code ProfileActivity}-based Settings
+ * Injects the TeleVip Safe entry banner into Classic {@code ProfileActivity}-based Settings
  * screens (used by Forkgram Classic and older Telegram forks that keep {@code ProfileActivity}
  * for Settings instead of opening {@code SettingsActivity}).
  * <p>
@@ -176,7 +176,7 @@ final class ClassicProfileSettingsHook {
                         itemView.setTag(TAG_CLASSIC_BANNER_BOUND, Boolean.TRUE);
                         itemView.setClickable(true);
                         itemView.setOnClickListener(v -> {
-                            Logger.l("ClassicProfileSettingsHook: opening TeleVip Next Settings");
+                            Logger.l("ClassicProfileSettingsHook: opening TeleVip Safe Settings");
                             settingsController.openView();
                         });
                         param.setResult(null);

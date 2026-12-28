@@ -15,7 +15,7 @@ import com.magiii.televipnext.core.utils.Utils;
 import java.lang.ref.WeakReference;
 
 /**
- * Presents TeleVip Next Settings as a native Telegram {@code BaseFragment}
+ * Presents TeleVip Safe Settings as a native Telegram {@code BaseFragment}
  * inside {@code ActionBarLayout} using {@link TeleVipNextFragmentFactory}.
  */
 public class SettingsController {
@@ -33,7 +33,7 @@ public class SettingsController {
     }
 
     /**
-     * Opens TeleVip Next Settings and navigates directly to the specified setting/feature key
+     * Opens TeleVip Safe Settings and navigates directly to the specified setting/feature key
      * (switching tab, expanding parent if needed, scrolling, and pulsing highlight — or opening
      * the corresponding Credits destination).
      */

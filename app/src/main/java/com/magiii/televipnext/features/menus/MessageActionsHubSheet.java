@@ -40,8 +40,8 @@ import java.util.Map;
 
 /**
  * Interactive quick-action and in-place customization bottom sheet opened from the unified
- * "TeleVip Next" entry inside Telegram's message context menu. Uses
- * {@link MenuHubSheetUi#renderUnifiedHubContent} so TeleVip Next and dynamically captured
+ * "TeleVip Safe" entry inside Telegram's message context menu. Uses
+ * {@link MenuHubSheetUi#renderUnifiedHubContent} so TeleVip Safe and dynamically captured
  * Telegram native message items share one card, state machine, and reorder order.
  */
 public final class MessageActionsHubSheet {

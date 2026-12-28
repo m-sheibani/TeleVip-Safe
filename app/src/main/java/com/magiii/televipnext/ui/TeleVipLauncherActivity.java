@@ -46,7 +46,7 @@ import java.util.concurrent.Executors;
 
 /**
  * Standalone module launcher &amp; Safe Mode recovery dashboard.
- * Allows opening TeleVip Next settings directly inside any installed Telegram client or
+ * Allows opening TeleVip Safe settings directly inside any installed Telegram client or
  * cold-launching a client into Safe Mode (hooks paused) to recover from crashes or conflicts.
  */
 public class TeleVipLauncherActivity extends Activity {
@@ -223,7 +223,7 @@ public class TeleVipLauncherActivity extends Activity {
         nameBadgeRow.setGravity(Gravity.CENTER_VERTICAL);
 
         TextView nameTv = new TextView(this);
-        nameTv.setText("TeleVip Next");
+        nameTv.setText("TeleVip Safe");
         nameTv.setTextColor(palette.textPrimary);
         nameTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f);
         nameTv.setTypeface(AndroidHelpers.mediumBoldTypeface());

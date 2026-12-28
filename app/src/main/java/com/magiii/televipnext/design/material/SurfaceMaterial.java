@@ -3,7 +3,7 @@ package com.magiii.televipnext.design.material;
 import com.magiii.televipnext.core.i18n.Keys;
 
 /**
- * Six distinct UI geometry &amp; physical material languages for TeleVip Next's Design Studio
+ * Six distinct UI geometry &amp; physical material languages for TeleVip Safe's Design Studio
  * (orthogonal to {@link com.magiii.televipnext.design.tokens.AccentColor}).
  * <ul>
  *     <li>{@link #CLEAN} — crisp elevated cards, hairline borders, underline tabs</li>

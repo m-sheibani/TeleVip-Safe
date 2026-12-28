@@ -9,7 +9,7 @@ import com.magiii.televipnext.core.utils.Utils;
 import java.io.File;
 
 /**
- * Centralized storage layout for the TeleVip Next Vault:
+ * Centralized storage layout for the TeleVip Safe Vault:
  * <ul>
  *     <li>{@code TeleVipNext/vault/} — root vault directory</li>
  *     <li>{@code TeleVipNext/vault/televipnext_vault.db} — unified WAL SQLite database</li>

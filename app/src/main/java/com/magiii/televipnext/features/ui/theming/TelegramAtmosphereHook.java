@@ -40,7 +40,7 @@ import java.util.Map;
 import java.util.WeakHashMap;
 import java.util.function.BiConsumer;
 /**
- * Unified opt-in projection of TeleVip Next's active {@link AtmospherePack} (all 16 cultural,
+ * Unified opt-in projection of TeleVip Safe's active {@link AtmospherePack} (all 16 cultural,
  * holiday, and aesthetic packs) across Telegram's native surfaces:
  * <ul>
  *     <li>{@code DialogsActivity}: top-edge cultural garland positioned cleanly beneath the status

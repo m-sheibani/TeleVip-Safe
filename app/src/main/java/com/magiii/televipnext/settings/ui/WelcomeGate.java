@@ -48,7 +48,7 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Full-screen two-step Welcome onboarding flow inside TeleVip Next Settings:
+ * Full-screen two-step Welcome onboarding flow inside TeleVip Safe Settings:
  * <ol>
  *     <li>Step 1 (Notices): brand hero, privacy, disclaimer, and quick tips.</li>
  *     <li>Step 2 (Quick Setup &amp; Community): {@link WelcomeSetupPreset.SetupMode} choice
@@ -489,7 +489,7 @@ public final class WelcomeGate {
         contentWrap.addView(emblem, emblemLp);
 
         TextView titleTv = new TextView(context);
-        titleTv.setText("TeleVip Next");
+        titleTv.setText("TeleVip Safe");
         titleTv.setTextColor(palette.textPrimary);
         titleTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 24f);
         titleTv.setTypeface(boldTf);

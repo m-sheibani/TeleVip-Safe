@@ -28,7 +28,7 @@ import java.util.zip.ZipInputStream;
 import java.util.zip.ZipOutputStream;
 
 /**
- * Pure-Java portable export/import codec for TeleVip Next Vault backups.
+ * Pure-Java portable export/import codec for TeleVip Safe Vault backups.
  * <p>
  * Supports:
  * <ul>

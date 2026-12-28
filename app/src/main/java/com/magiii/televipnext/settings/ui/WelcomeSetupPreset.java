@@ -24,7 +24,7 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Pure domain model and safe applier for the TeleVip Next Welcome Step 2 starter setup profile
+ * Pure domain model and safe applier for the TeleVip Safe Welcome Step 2 starter setup profile
  * ({@link SetupMode#KEEP_CURRENT}, {@link SetupMode#FRESH}, and {@link SetupMode#RECOMMENDED}).
  *
  * <p>Only zero-input, everyday, non-restart features live in the recommended bundle; destructive

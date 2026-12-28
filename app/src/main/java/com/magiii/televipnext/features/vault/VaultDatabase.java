@@ -25,7 +25,7 @@ import com.magiii.televipnext.core.utils.MainThread;
 import com.magiii.televipnext.core.utils.ModuleStorage;
 
 /**
- * Unified WAL-enabled SQLite database for TeleVip Next's Centralized Vault
+ * Unified WAL-enabled SQLite database for TeleVip Safe's Centralized Vault
  * ({@code TeleVipNext/vault/televipnext_vault.db}).
  * <p>
  * Stores all private/sensitive archived data cleanly in normalized tables:

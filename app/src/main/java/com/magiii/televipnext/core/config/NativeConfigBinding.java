@@ -3,7 +3,7 @@ package com.magiii.televipnext.core.config;
 import java.util.Objects;
 
 /**
- * Immutable descriptor specifying how TeleVip Next can read and update
+ * Immutable descriptor specifying how TeleVip Safe can read and update
  * a client's native setting counterpart (in-memory cache + disk), including
  * read-and-disable bindings ({@link #supportsEnable()} == {@code false}) for
  * multi-option (int/enum) native settings.

@@ -17,7 +17,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Pure-Java O(n) keyword &amp; metadata matching engine for TeleVip Next Message Filters.
+ * Pure-Java O(n) keyword &amp; metadata matching engine for TeleVip Safe Message Filters.
  * Evaluates whitelist rules, blocked users, shadow-banned peers, per-chat rules,
  * global shared rules, and message-type masks, caching results by
  * {@code (configVersion, dialogId, msgId, contentHash)}.

@@ -37,7 +37,7 @@ import com.magiii.televipnext.xposed.XposedCompat;
 import java.util.function.Consumer;
 
 /**
- * Intercepts TeleVip Next settings deep links inside Telegram ({@code Browser#openUrlCore} and
+ * Intercepts TeleVip Safe settings deep links inside Telegram ({@code Browser#openUrlCore} and
  * {@code LaunchActivity} intents) and provides unified long-press copy-link, smooth centered
  * arrival scroll, and two-pulse spotlight highlight helpers shared across Settings and sheets.
  */
@@ -62,7 +62,7 @@ public final class SettingsDeepLinkHooks {
     private SettingsDeepLinkHooks() {}
 
     /**
-     * Installs unconditional {@code Browser} interception so tapping a TeleVip Next deep link in
+     * Installs unconditional {@code Browser} interception so tapping a TeleVip Safe deep link in
      * any chat, channel, Saved Messages, or bio opens the setting directly even when Clean Links
      * is disabled.
      */
@@ -115,7 +115,7 @@ public final class SettingsDeepLinkHooks {
     }
 
     /**
-     * Extracts and consumes a TeleVip Next settings deep link from a Telegram {@code LaunchActivity}
+     * Extracts and consumes a TeleVip Safe settings deep link from a Telegram {@code LaunchActivity}
      * {@link Intent} (cold start or {@code onNewIntent}). Clears the intent data when matched so
      * Telegram does not also resolve {@code @televipnext}.
      *
@@ -160,7 +160,7 @@ public final class SettingsDeepLinkHooks {
     }
 
     /**
-     * Copies a top-level TeleVip Next setting deep link to the clipboard, triggers long-press
+     * Copies a top-level TeleVip Safe setting deep link to the clipboard, triggers long-press
      * haptics, and displays a localized confirmation toast.
      */
     public static boolean copySettingLink(
@@ -173,7 +173,7 @@ public final class SettingsDeepLinkHooks {
     }
 
     /**
-     * Copies a sub-option TeleVip Next deep link ({@code ?setting=Sheet.Option}) to the clipboard.
+     * Copies a sub-option TeleVip Safe deep link ({@code ?setting=Sheet.Option}) to the clipboard.
      */
     public static boolean copySettingOptionLink(
             Context ctx,
@@ -199,7 +199,7 @@ public final class SettingsDeepLinkHooks {
             }
             ClipboardManager cm = (ClipboardManager) ctx.getSystemService(Context.CLIPBOARD_SERVICE);
             if (cm != null) {
-                cm.setPrimaryClip(ClipData.newPlainText("TeleVip Next", url));
+                cm.setPrimaryClip(ClipData.newPlainText("TeleVip Safe", url));
             }
             String label = !TextUtils.isEmpty(displayTitle) ? displayTitle : url;
             String msg = Translator.get(Keys.SettingsLinkCopied, label);

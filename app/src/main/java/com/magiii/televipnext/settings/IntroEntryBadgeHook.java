@@ -25,13 +25,13 @@ import com.magiii.televipnext.telegram.virtuals.messenger.UserConfig;
 import java.lang.ref.WeakReference;
 
 /**
- * Adds a pinned {@code TeleVip Next} pill badge in the top-start corner of Telegram's Intro
+ * Adds a pinned {@code TeleVip Safe} pill badge in the top-start corner of Telegram's Intro
  * screen (outside the swipeable {@code ViewPager}) so users on both LSPosed and Standalone
- * builds can open TeleVip Next directly from any Intro page without mutating Telegram's title text.
+ * builds can open TeleVip Safe directly from any Intro page without mutating Telegram's title text.
  */
 public final class IntroEntryBadgeHook {
 
-    static final String BADGE_LABEL = "TeleVip Next";
+    static final String BADGE_LABEL = "TeleVip Safe";
 
     private static final int TAG_BADGE_VIEW = 0x5456_6301;
     private static final int TAG_BADGE_IS_LIGHT = 0x5456_6302;
@@ -277,7 +277,7 @@ public final class IntroEntryBadgeHook {
         activeBadgeRef = new WeakReference<>(badge);
 
         attachThemeSyncListener(badge, introRoot, themeBtn, badgeHeightPx, fallbackTopPx, titleSample);
-        Logger.l("IntroEntryBadgeHook: attached pinned TeleVip Next badge on Intro screen");
+        Logger.l("IntroEntryBadgeHook: attached pinned TeleVip Safe badge on Intro screen");
         return true;
     }
 

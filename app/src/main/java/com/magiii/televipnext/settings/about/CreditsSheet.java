@@ -158,7 +158,7 @@ public final class CreditsSheet {
 
                 final LinearLayout content = sheet.content;
                 final JSONObject json = CreditsItemRenderer.loadCreditsData();
-                final String appName = json.optString("name", "TeleVip Next");
+                final String appName = json.optString("name", "TeleVip Safe");
                 final String supportBot = json.optString("supportBot", DiagnosticReportBuilder.DEFAULT_SUPPORT_BOT);
                 final List<JSONObject> specialThanks = CreditsItemRenderer.collectSpecialThanks(json.optJSONArray("specialThanks"));
                 final Map<String, JSONObject> contributorMeta = collectContributorMeta(json.optJSONObject("contributorMeta"));

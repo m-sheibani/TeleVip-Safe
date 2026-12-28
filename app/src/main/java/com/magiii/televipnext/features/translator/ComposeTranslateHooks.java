@@ -565,7 +565,7 @@ public final class ComposeTranslateHooks {
                 } else {
                     Context ctx = Utils.getCurrentActivity();
                     if (ctx != null) {
-                        AndroidHelpers.copyToClipboard(ctx, "TeleVip Next AI", text);
+                        AndroidHelpers.copyToClipboard(ctx, "TeleVip Safe AI", text);
                         AndroidHelpers.showToast(ctx, Translator.get(Keys.AiCopied));
                     }
                 }

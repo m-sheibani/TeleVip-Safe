@@ -7,7 +7,7 @@ import java.net.URLDecoder;
 import java.util.Locale;
 
 /**
- * Pure-Java URL builder and parser for TeleVip Next settings deep links.
+ * Pure-Java URL builder and parser for TeleVip Safe settings deep links.
  *
  * <p>Canonical shareable URL formats:
  * <ul>

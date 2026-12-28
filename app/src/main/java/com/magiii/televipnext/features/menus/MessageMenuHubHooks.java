@@ -64,7 +64,7 @@ import com.magiii.televipnext.core.utils.MainThread;
 /**
  * Unified orchestrator for {@code ChatActivity#fillMessageMenu} and {@code processSelectedOption}.
  * Replaces 9 separate message-menu hook registrations with one registry, native option pruning,
- * one "TeleVip Next" hub entry ({@link #OPTION_MESSAGE_MENU_HUB}), optional pinned/contextual
+ * one "TeleVip Safe" hub entry ({@link #OPTION_MESSAGE_MENU_HUB}), optional pinned/contextual
  * direct entries, and {@link MessageActionsHubSheet}.
  */
 public final class MessageMenuHubHooks {
@@ -494,6 +494,7 @@ public final class MessageMenuHubHooks {
                 ctx -> ChatSenderSearchHelper.showSenderMediaSheet(
                         ctx.chatFrag, ctx.account, ctx.dialogId, ctx.senderUserId, null)));
 
+        list.removeIf(a -> MenuHubConfig.MSG_AI_ACTIONS.equals(a.id) || MenuHubConfig.MSG_VOICE_STT.equals(a.id));
         ACTIONS = Collections.unmodifiableList(list);
         Map<String, MessageMenuAction> byId = new LinkedHashMap<>();
         Map<Integer, MessageMenuAction> byOpt = new LinkedHashMap<>();

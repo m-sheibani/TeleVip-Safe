@@ -69,6 +69,6 @@ public final class EmbeddedEntry {
         }
 
         HookEntry.onPackageLoaded(appInfo.packageName, hostClassLoader, appInfo);
-        Log.i(TAG, "TeleVip Next embedded LSPlant initialized for " + appInfo.packageName);
+        Log.i(TAG, "TeleVip Safe embedded LSPlant initialized for " + appInfo.packageName);
     }
 }

@@ -48,7 +48,7 @@ import java.util.function.Supplier;
  */
 public final class PopupMenuStyler {
 
-    public static final String HUB_BRAND_TITLE = "TeleVip Next";
+    public static final String HUB_BRAND_TITLE = "TeleVip Safe";
     public static final int ID_TELEVIP_MENU_DIVIDER = -127;
 
     private static final int HUB_ITEM_HEIGHT_DP = 56;
@@ -475,7 +475,7 @@ public final class PopupMenuStyler {
     }
 
     /**
-     * Replaces the leading icon on a direct-to-TeleVip-Next popup menu entry with TeleVip Next's
+     * Replaces the leading icon on a direct-to-TeleVip-Next popup menu entry with TeleVip Safe's
      * monochrome outline ghost while leaving the multi-tool Hub grid icon untouched.
      */
     public static void applySubItemGhostIcon(View subItem) {

@@ -15,7 +15,7 @@ import java.util.Map;
  * Per-chat wallpaper override configuration store.
  * <p>
  * Stores optional per-dialog wallpaper modes (ambient gradient, procedural pattern, or custom photo)
- * alongside {@link State#overrideGroupThemeWallpapers}, allowing TeleVip Next wallpapers to override
+ * alongside {@link State#overrideGroupThemeWallpapers}, allowing TeleVip Safe wallpapers to override
  * group/chat themes natively via {@code ChatActivity$ThemeDelegate}.
  */
 public final class ChatWallpaperConfig {

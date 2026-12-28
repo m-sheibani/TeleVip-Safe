@@ -113,7 +113,7 @@ public final class AndroidHelpers {
     }
 
     public static boolean copyToClipboard(Context ctx, String text) {
-        return copyToClipboard(ctx, "TeleVip Next", text, false);
+        return copyToClipboard(ctx, "TeleVip Safe", text, false);
     }
 
     public static boolean copyToClipboard(Context ctx, String label, String text) {
@@ -129,7 +129,7 @@ public final class AndroidHelpers {
             if (cm == null) {
                 return false;
             }
-            String safeLabel = !TextUtils.isEmpty(label) ? label : "TeleVip Next";
+            String safeLabel = !TextUtils.isEmpty(label) ? label : "TeleVip Safe";
             ClipData clip = ClipData.newPlainText(safeLabel, text);
             if (sensitive && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 PersistableBundle extras = new PersistableBundle();

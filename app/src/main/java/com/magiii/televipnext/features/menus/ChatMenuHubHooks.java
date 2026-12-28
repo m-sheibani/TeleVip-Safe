@@ -464,6 +464,7 @@ public final class ChatMenuHubHooks {
                 null, null,
                 ctx -> GroupSelfMessageDeleter.promptDeleteAllFromSelf(ctx.chatActivityObj, ctx.account, ctx.dialogId)));
 
+        list.removeIf(a -> MenuHubConfig.CHAT_AI_CATCHUP.equals(a.id) || MenuHubConfig.CHAT_TRANSLATE_DRAFT.equals(a.id) || MenuHubConfig.CHAT_BUBBLE_TRANSLATE.equals(a.id));
         ACTIONS = Collections.unmodifiableList(list);
         Map<String, ChatMenuAction> byId = new LinkedHashMap<>();
         Map<Integer, ChatMenuAction> byMenuId = new LinkedHashMap<>();

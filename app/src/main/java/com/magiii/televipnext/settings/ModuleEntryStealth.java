@@ -14,7 +14,7 @@ import com.magiii.televipnext.core.logging.Logger;
 import com.magiii.televipnext.core.utils.MainThread;
 
 /**
- * Controls stealth hiding of TeleVip Next entry points from Telegram menus (Settings, Classic
+ * Controls stealth hiding of TeleVip Safe entry points from Telegram menus (Settings, Classic
  * Settings, Navigation Drawer, Chat List overflow, and Quick Side Menu) and provides a
  * non-invasive 5-tap reopen gesture on Telegram's Settings version footer.
  */
@@ -33,7 +33,7 @@ public final class ModuleEntryStealth {
     private ModuleEntryStealth() {}
 
     /**
-     * Returns {@code true} when TeleVip Next menu entries should be concealed across Telegram UI.
+     * Returns {@code true} when TeleVip Safe menu entries should be concealed across Telegram UI.
      */
     public static boolean isHidden() {
         ConfigItem item = ConfigManager.hideModuleEntry;
@@ -76,7 +76,7 @@ public final class ModuleEntryStealth {
 
     /**
      * Attaches a non-consuming {@link View.OnTouchListener} to Telegram's Settings version footer
-     * so 5 rapid taps reopen TeleVip Next Settings when stealth-hidden without interfering with
+     * so 5 rapid taps reopen TeleVip Safe Settings when stealth-hidden without interfering with
      * Telegram's native click or long-press Debug Menu.
      */
     public static void attachVersionFooterReopenTrigger(View view, SettingsController controller) {
@@ -110,7 +110,7 @@ public final class ModuleEntryStealth {
                         try {
                             v.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
                         } catch (Throwable ignored) {}
-                        Logger.l("ModuleEntryStealth: opening TeleVip Next Settings via 5-tap version footer");
+                        Logger.l("ModuleEntryStealth: opening TeleVip Safe Settings via 5-tap version footer");
                         MainThread.post(controller::openView);
                     }
                 }

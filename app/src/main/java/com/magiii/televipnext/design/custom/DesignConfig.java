@@ -10,7 +10,7 @@ import com.magiii.televipnext.design.tokens.AccentColor;
 import java.util.function.Consumer;
 
 /**
- * Single Source of Truth for TeleVip Next's Surface Material, Wallpapers, and Atmosphere
+ * Single Source of Truth for TeleVip Safe's Surface Material, Wallpapers, and Atmosphere
  * configuration, backed by {@link JsonConfigStore}.
  */
 public final class DesignConfig {

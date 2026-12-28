@@ -249,7 +249,7 @@ final class MessageFilterOptionsTab {
         });
 
         expJsonBtn.setOnClickListener(v -> {
-            AndroidHelpers.copyToClipboard(activity, "TeleVip Next Filters JSON",
+            AndroidHelpers.copyToClipboard(activity, "TeleVip Safe Filters JSON",
                     MessageFilterConfig.exportJson(MessageFilterConfig.getState()));
             sheet.showToast(Translator.get(Keys.FilterCopiedToClipboard));
         });

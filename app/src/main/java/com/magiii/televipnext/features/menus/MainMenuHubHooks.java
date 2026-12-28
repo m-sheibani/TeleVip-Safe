@@ -62,7 +62,7 @@ import java.util.function.Predicate;
 
 /**
  * Unified orchestrator for {@code DialogsActivity}'s {@code ⋮} overflow menu ({@code ItemOptions}).
- * Manages both TeleVip Next tools and dynamically captured Telegram native entries through
+ * Manages both TeleVip Safe tools and dynamically captured Telegram native entries through
  * {@link MenuHubConfig.Scope#MAIN}.
  */
 public final class MainMenuHubHooks {

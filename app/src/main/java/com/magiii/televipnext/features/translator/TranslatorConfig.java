@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Persistent configuration and provider definitions for TeleVip Next's Translator subsystem.
+ * Persistent configuration and provider definitions for TeleVip Safe's Translator subsystem.
  */
 public final class TranslatorConfig {
 

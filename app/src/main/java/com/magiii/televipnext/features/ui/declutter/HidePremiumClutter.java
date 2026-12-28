@@ -25,7 +25,7 @@ import java.util.Set;
 /**
  * Hides Telegram promotional &amp; monetization clutter rows (Telegram Premium, My Stars, My Grams,
  * Wallet, Telegram Business, Send a Gift, Telegram Features, Invite Friends) from Settings and
- * profile/channel menus without ever touching TeleVip Next's own entry row.
+ * profile/channel menus without ever touching TeleVip Safe's own entry row.
  */
 public final class HidePremiumClutter {
 
@@ -70,7 +70,7 @@ public final class HidePremiumClutter {
 
     /**
      * Pure-Java label matcher for promotional/monetization rows in Telegram Settings &amp; Contacts.
-     * Supports English and common localized strings while always preserving TeleVip Next rows.
+     * Supports English and common localized strings while always preserving TeleVip Safe rows.
      */
     public static boolean shouldHideClutterLabel(CharSequence text) {
         if (text == null) return false;

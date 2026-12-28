@@ -41,7 +41,7 @@ import com.magiii.televipnext.design.components.GhostDrawable;
 import com.magiii.televipnext.design.components.UiVectorIcons;
 
 /**
- * Shared native-caliber single-column interactive UI builders for TeleVip Next's Main, Chat,
+ * Shared native-caliber single-column interactive UI builders for TeleVip Safe's Main, Chat,
  * and Message Hubs: real Telegram vector icon resolution inside tinted squircle wells,
  * unmistakable Telegram brand micro-badges, inset hairlines,
  * and ergonomic 1:1 vertical reorder capsules.

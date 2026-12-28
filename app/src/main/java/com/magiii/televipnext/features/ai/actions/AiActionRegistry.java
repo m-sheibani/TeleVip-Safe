@@ -434,7 +434,7 @@ public final class AiActionRegistry {
     // =========================================================================
 
     public static AiRequest buildMetaGeneratorRequest(String userIdea) {
-        String sys = "You design reusable AI Action templates for TeleVip Next (a Telegram AI assistant). "
+        String sys = "You design reusable AI Action templates for TeleVip Safe (a Telegram AI assistant). "
                 + "Return ONLY a valid JSON object (no markdown fences, no commentary) with these exact keys:\n"
                 + "{\"title\": string, \"description\": string, \"scope\": \"message\"|\"media\"|\"all\", "
                 + "\"taskSlotId\": \"default\"|\"deep_translate\"|\"summary\"|\"vision\", "
@@ -443,7 +443,7 @@ public final class AiActionRegistry {
         return AiRequest.builder()
                 .taskSlot(AiTaskSlot.DEFAULT_CHAT)
                 .systemPrompt(sys)
-                .userText("Create a TeleVip Next AI Action for this idea: " + (userIdea != null ? userIdea.trim() : ""))
+                .userText("Create a TeleVip Safe AI Action for this idea: " + (userIdea != null ? userIdea.trim() : ""))
                 .quickTimeout(true)
                 .build();
     }

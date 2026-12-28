@@ -19,7 +19,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 /**
- * Shared SAF document picker helper for TeleVip Next settings sheets (Vault Import,
+ * Shared SAF document picker helper for TeleVip Safe settings sheets (Vault Import,
  * future Settings Config Import, etc.). Installs a single idempotent {@code Activity.onActivityResult}
  * hook per host Activity class and routes only our private request code.
  */

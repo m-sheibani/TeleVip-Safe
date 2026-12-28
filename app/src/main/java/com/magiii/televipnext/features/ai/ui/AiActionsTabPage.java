@@ -175,7 +175,7 @@ final class AiActionsTabPage {
         expBtn.setOnClickListener(v -> {
             try {
                 String json = AiActionRegistry.exportCustomActionsJson();
-                if (AndroidHelpers.copyToClipboard(host.activity, "TeleVip Next AI Actions", json)) {
+                if (AndroidHelpers.copyToClipboard(host.activity, "TeleVip Safe AI Actions", json)) {
                     host.showToast(Translator.get(Keys.AiActionsExported), false);
                 }
             } catch (Throwable t) {

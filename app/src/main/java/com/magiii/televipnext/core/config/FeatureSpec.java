@@ -1,7 +1,7 @@
 package com.magiii.televipnext.core.config;
 
 /**
- * Immutable descriptor for a TeleVip Next settings section tab mapping and live UI refresher.
+ * Immutable descriptor for a TeleVip Safe settings section tab mapping and live UI refresher.
  */
 public final class FeatureSpec {
 

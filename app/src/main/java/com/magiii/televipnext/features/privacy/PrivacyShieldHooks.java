@@ -41,7 +41,7 @@ import java.util.concurrent.atomic.AtomicLong;
 
 import com.magiii.televipnext.core.utils.MainThread;
 /**
- * Runtime hooks for TeleVip Next's Privacy Shield &amp; Anti-Telemetry suite.
+ * Runtime hooks for TeleVip Safe's Privacy Shield &amp; Anti-Telemetry suite.
  */
 public final class PrivacyShieldHooks {
 

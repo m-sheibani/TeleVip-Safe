@@ -16,7 +16,7 @@ import android.view.animation.DecelerateInterpolator;
 import com.magiii.televipnext.design.tokens.ContrastGuard;
 
 /**
- * Silky iOS-style cylindrical drum wheel picker rendered directly on Canvas using TeleVip Next's
+ * Silky iOS-style cylindrical drum wheel picker rendered directly on Canvas using TeleVip Safe's
  * {@link UiDesign.Palette}.
  * <p>
  * Features 1:1 vertical drag with parent touch-interception protection (never fights

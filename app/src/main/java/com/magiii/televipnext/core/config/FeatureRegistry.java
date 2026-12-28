@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Central registry for live-refreshable TeleVip Next {@link FeatureSpec} descriptors.
+ * Central registry for live-refreshable TeleVip Safe {@link FeatureSpec} descriptors.
  */
 public final class FeatureRegistry {
 

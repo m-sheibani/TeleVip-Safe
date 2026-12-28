@@ -50,7 +50,7 @@ import java.util.Locale;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
- * 2-tab configuration bottom sheet for TeleVip Next's Translator subsystem:
+ * 2-tab configuration bottom sheet for TeleVip Safe's Translator subsystem:
  * <ul>
  *     <li><b>Quick &amp; Chat</b>: Independent chat display options (Bilingual, Force Global,
  *         Always Show), Composer Draft Translate badge, and Quick Bubble Translate (文A)</li>
@@ -60,8 +60,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
  */
 public final class TranslatorSheet {
 
-    private static final String SAMPLE_DEFAULT = "TeleVip Next is awesome!";
-    private static final String SAMPLE_FOR_ENGLISH = "Bonjour, TeleVip Next fonctionne tr\u00E8s bien !";
+    private static final String SAMPLE_DEFAULT = "TeleVip Safe is awesome!";
+    private static final String SAMPLE_FOR_ENGLISH = "Bonjour, TeleVip Safe fonctionne tr\u00E8s bien !";
     private static final int[] CONTEXT_WINDOW_PRESETS = {0, 3, 5, 10, 20};
 
     private static final UiOptionSpec OPT_ENABLE =

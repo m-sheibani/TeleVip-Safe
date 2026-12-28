@@ -12,7 +12,7 @@ public final class DesignLayerPolicy {
     private DesignLayerPolicy() {}
 
     /**
-     * Returns {@code true} when TeleVip Next Settings / WelcomeGate should render the active
+     * Returns {@code true} when TeleVip Safe Settings / WelcomeGate should render the active
      * Atmosphere pack's full-bleed scenic backdrop behind cards.
      */
     public static boolean shouldShowSettingsBackdrop(DesignConfig.State cfg, AtmospherePack activePack) {

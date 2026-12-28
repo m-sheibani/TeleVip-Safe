@@ -12,7 +12,7 @@ import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.PBEKeySpec;
 
 /**
- * Configuration store for TeleVip Next's Privacy Shield &amp; Anti-Telemetry suite:
+ * Configuration store for TeleVip Safe's Privacy Shield &amp; Anti-Telemetry suite:
  * telemetry/call-debug blocking, screenshot suppression, draft/search/secret-chat isolation,
  * Mini App geolocation blocking, Camera privacy guards, Contact share/sync guards,
  * Emulator check bypass, Instant Passcode Lock, Receive-Only Mode, Power-Off Accounts,

@@ -21,9 +21,9 @@ import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 /**
- * Pure-Java unified configuration store and routing engine for TeleVip Next's
+ * Pure-Java unified configuration store and routing engine for TeleVip Safe's
  * Main ({@code DialogsActivity ⋮}), Chat ({@code ChatActivity ⋮}), and Message
- * ({@code fillMessageMenu}) Menu Hubs. Both TeleVip Next items and dynamically discovered
+ * ({@code fillMessageMenu}) Menu Hubs. Both TeleVip Safe items and dynamically discovered
  * Telegram native items share one orthogonal 3-state model (Pinned / In-Hub / Hidden),
  * unified ordering (allowing full cross-interleaving), and one persistence store
  * ({@link Keys#MenuHubData}).

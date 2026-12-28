@@ -5,7 +5,7 @@ import java.util.function.BooleanSupplier;
 import java.util.function.Supplier;
 
 /**
- * Pure core preference/hook descriptor backing a TeleVip Next feature toggle, choice picker,
+ * Pure core preference/hook descriptor backing a TeleVip Safe feature toggle, choice picker,
  * custom-store feature module, or expandable switch group.
  *
  * <p>Contains zero UI layout markers (section headers, dividers, and footnotes live exclusively in

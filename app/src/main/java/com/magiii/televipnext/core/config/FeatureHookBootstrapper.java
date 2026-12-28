@@ -38,7 +38,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Bootstraps TeleVip Next feature hooks cleanly and dispatches unified live-UI refreshes through
+ * Bootstraps TeleVip Safe feature hooks cleanly and dispatches unified live-UI refreshes through
  * {@link CoreFeatureCatalog} / {@link FeatureRegistry}.
  */
 public final class FeatureHookBootstrapper {
@@ -98,7 +98,7 @@ public final class FeatureHookBootstrapper {
         } catch (Throwable t) {
             HOOK_OUTCOMES.put(key, Boolean.FALSE);
             DiagnosticLogBuffer.recordBreadcrumbDefault("HookFail", key + " -> " + t.getClass().getSimpleName());
-            Logger.w("TeleVip Next: hook failed [" + key + "]");
+            Logger.w("TeleVip Safe: hook failed [" + key + "]");
             Logger.e(t);
         }
     }

@@ -468,7 +468,7 @@ public final class FullAccountHistoryExporter {
 
         out.write("<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\">");
         out.write("<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">");
-        out.write("<title>TeleVip Next Multi-Account Chat Archive</title><style>");
+        out.write("<title>TeleVip Safe Multi-Account Chat Archive</title><style>");
         out.write(":root{color-scheme:light dark;--bg:#f2f4f8;--card:#fff;--fg:#111827;--muted:#6b7280;--accent:#2a85ff;--chip:rgba(42,133,255,.12)}");
         out.write("@media(prefers-color-scheme:dark){:root{--bg:#0e131b;--card:#171f2b;--fg:#f3f4f6;--muted:#9ca3af;--accent:#5ab0ff;--chip:rgba(90,176,255,.16)}}");
         out.write("body{margin:0;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--fg)}");
@@ -485,7 +485,7 @@ public final class FullAccountHistoryExporter {
         out.write(".row a{color:var(--fg);text-decoration:none;font-weight:500}.row a:hover{color:var(--accent)}");
         out.write(".tag{display:inline-block;font-size:10px;text-transform:uppercase;letter-spacing:.4px;padding:2px 6px;border-radius:6px;background:var(--chip);color:var(--accent);margin-left:6px}");
         out.write(".meta{color:var(--muted);font-size:12px;white-space:nowrap}");
-        out.write("</style></head><body><header><div><h1>TeleVip Next Chat Archive</h1><small>");
+        out.write("</style></head><body><header><div><h1>TeleVip Safe Chat Archive</h1><small>");
         out.write(Integer.toString(accounts.size()));
         out.write(" accounts · ");
         out.write(Integer.toString(totalChats));

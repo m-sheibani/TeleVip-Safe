@@ -26,7 +26,7 @@ import dalvik.system.InMemoryDexClassLoader;
 
 /**
  * Dynamically generates and caches a native Telegram {@code BaseFragment} subclass
- * via {@link InMemoryDexClassLoader} so TeleVip Next integrates directly into Telegram's
+ * via {@link InMemoryDexClassLoader} so TeleVip Safe integrates directly into Telegram's
  * {@code ActionBarLayout} navigation stack.
  */
 public final class TeleVipNextFragmentFactory {

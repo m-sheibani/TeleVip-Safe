@@ -16,7 +16,7 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Single R8-safe mapped reflection utility for TeleVip Next Clean Core v2.
+ * Single R8-safe mapped reflection utility for TeleVip Safe Clean Core v2.
  * <p>
  * Resolves obfuscated field and method names through {@link Obfuscate} with an exact raw-name
  * fallback when running on unobfuscated builds or when a specific symbol is not remapped.

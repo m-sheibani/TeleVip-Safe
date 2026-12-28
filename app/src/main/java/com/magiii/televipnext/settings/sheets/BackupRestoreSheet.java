@@ -52,7 +52,7 @@ import com.magiii.televipnext.design.uikit.UiSheetScope;
 import com.magiii.televipnext.design.uikit.UiSheetSpec;
 /**
  * Self-contained bottom sheet for exporting, restoring, and factory-resetting portable
- * TeleVip Next app-wide Settings configurations via {@code .json} files or clipboard JSON with a
+ * TeleVip Safe app-wide Settings configurations via {@code .json} files or clipboard JSON with a
  * full Import Preview and Merge vs. Reset &amp; Apply selector.
  */
 public final class BackupRestoreSheet {
@@ -368,7 +368,7 @@ public final class BackupRestoreSheet {
                             ioBusy.set(false);
                             syncBusy.run();
                             if (dismissed.get()) return;
-                            AndroidHelpers.copyToClipboard(activity, "TeleVip Next Settings", outcome.json, outcome.includesApiKeys);
+                            AndroidHelpers.copyToClipboard(activity, "TeleVip Safe Settings", outcome.json, outcome.includesApiKeys);
                             sheet.showToast(Translator.get(Keys.SettingsBackupCopied, outcome.settingCount));
                         });
                     } catch (Throwable t) {

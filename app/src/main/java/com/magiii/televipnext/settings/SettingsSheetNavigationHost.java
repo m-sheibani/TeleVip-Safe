@@ -14,7 +14,7 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * Single bridge installing {@link UiBottomSheet.SheetNavigationHost} for all TeleVip Next settings
+ * Single bridge installing {@link UiBottomSheet.SheetNavigationHost} for all TeleVip Safe settings
  * sheets. Opening any sheet through {@link #runInSheetScope} automatically attaches header &amp;
  * option long-press deep-link copying, pre-selects target sub-tabs before present, and runs the
  * post-enter centered scroll + two-beat spotlight highlight inside {@link UiBottomSheet#present}.

@@ -825,7 +825,7 @@ public final class BugReportSheet {
                         Intent share = new Intent(Intent.ACTION_SEND);
                         share.setType("text/plain");
                         share.putExtra(Intent.EXTRA_STREAM, exported.contentUri);
-                        share.putExtra(Intent.EXTRA_SUBJECT, "TeleVip Next Bug Report");
+                        share.putExtra(Intent.EXTRA_SUBJECT, "TeleVip Safe Bug Report");
                         share.putExtra(Intent.EXTRA_TEXT, caption);
                         share.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
                         String pkg = !TextUtils.isEmpty(Utils.pkgName) ? Utils.pkgName : activity.getPackageName();
@@ -860,7 +860,7 @@ public final class BugReportSheet {
         DiagnosticReportBuilder.EnvironmentSnapshot snap = snapshot;
         if (snap == null) return;
         String full = DiagnosticReportBuilder.buildFullReport(snap, buildMetadata(), true, true);
-        AndroidHelpers.copyToClipboard(activity, "TeleVip Next Diagnostic Report", full);
+        AndroidHelpers.copyToClipboard(activity, "TeleVip Safe Diagnostic Report", full);
         sheet.showToast(Translator.get(Keys.BugReportCopiedFull));
     }
 

@@ -24,7 +24,7 @@ import java.util.Map;
 /**
  * Interactive quick-action and in-place customization bottom sheet opened from
  * {@code ChatActivity}'s {@code ⋮} overflow menu. Shares {@link MenuHubSheetUi#renderUnifiedHubContent}
- * so TeleVip Next and dynamically captured Telegram native items behave identically.
+ * so TeleVip Safe and dynamically captured Telegram native items behave identically.
  */
 public final class ChatToolsHubSheet {
 

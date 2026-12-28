@@ -49,7 +49,7 @@ import java.util.Set;
  * <p>
  * Hooks {@code Theme.getCachedWallpaper()} and {@code Theme.getCachedWallpaperNonBlocking()}
  * to return a cached {@link BitmapDrawable} synthesized directly from
- * TeleVip Next's active 3-Axis Design System (ambient 4-corner mesh gradient, procedural cultural /
+ * TeleVip Safe's active 3-Axis Design System (ambient 4-corner mesh gradient, procedural cultural /
  * geometric pattern, or user-chosen gallery photo). Because the drawable feeds Telegram's own
  * {@code SizeNotifierFrameLayout.backgroundView}, Telegram 13.4+ Liquid Glass chat headers, pinned
  * message bars, composer pills, and service-message pill colors all adapt &amp; blur against the

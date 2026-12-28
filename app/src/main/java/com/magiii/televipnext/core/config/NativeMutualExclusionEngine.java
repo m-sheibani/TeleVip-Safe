@@ -16,7 +16,7 @@ import java.util.Set;
 import java.util.function.Function;
 
 /**
- * Manages binding TeleVip Next {@link ConfigItem} entries to native client equivalents and
+ * Manages binding TeleVip Safe {@link ConfigItem} entries to native client equivalents and
  * enforcing 1-of-2 mutual exclusion when Experimental coexistence mode is OFF.
  */
 public final class NativeMutualExclusionEngine {
@@ -230,7 +230,7 @@ public final class NativeMutualExclusionEngine {
     }
 
     /**
-     * Disables all active TeleVip Next items that share the given native target and returns the
+     * Disables all active TeleVip Safe items that share the given native target and returns the
      * affected item keys for UI sync.
      */
     public static Set<String> disableTeleVipItemsForTarget(List<ConfigItem> rootItems, NativeFeatureTarget target) {
@@ -295,7 +295,7 @@ public final class NativeMutualExclusionEngine {
 
     /**
      * Enforces 1-of-2 mutual exclusion when Experimental coexistence mode is OFF:
-     * if both TeleVip Next and the client's native option are currently ON, turns OFF TeleVip's
+     * if both TeleVip Safe and the client's native option are currently ON, turns OFF TeleVip's
      * duplicate and returns the affected item keys for UI sync.
      */
     public static Set<String> reconcileMutualExclusion(Context context) {

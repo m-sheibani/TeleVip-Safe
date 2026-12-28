@@ -39,7 +39,7 @@ import com.magiii.televipnext.core.utils.AndroidHelpers;
 import com.magiii.televipnext.design.components.UiVectorIcons;
 /**
  * Refined, normal-proportioned entry row injected into Telegram's Settings screen for opening
- * TeleVip Next.
+ * TeleVip Safe.
  * <p>
  * Aligns cleanly with Telegram's native Settings rows (height {@value #BANNER_HEIGHT_DP}dp,
  * {@code 16dp} icon inset &amp; gap, crisp native surface) while adding a whisper-soft tinted wash,
@@ -243,7 +243,7 @@ public final class TeleVipNextSettingsBannerView extends FrameLayout {
         FrameLayout emblemBadge = buildEmblemBadge(ctx, activePack, tintBanner, light);
 
         TextView titleTv = new TextView(ctx);
-        titleTv.setText("TeleVip Next");
+        titleTv.setText("TeleVip Safe");
         titleTv.setTextColor(ContrastGuard.ensureContrast(p.textPrimary, cardBase, ContrastGuard.MIN_TEXT_CONTRAST));
         titleTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f);
         titleTv.setTypeface(mediumTf);

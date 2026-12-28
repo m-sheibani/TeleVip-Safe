@@ -24,7 +24,7 @@ import java.util.Locale;
 import java.util.function.Consumer;
 
 /**
- * Unified inline time/date range picker for TeleVip Next.
+ * Unified inline time/date range picker for TeleVip Safe.
  * <p>
  * Combines two seamlessly switchable panels inside the host card/sheet (zero extra modal chains
  * and zero unstyled Android system date/time dialogs):

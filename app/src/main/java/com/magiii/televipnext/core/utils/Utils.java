@@ -9,7 +9,7 @@ public class Utils {
     public static volatile String modulePath = null;
     public static volatile String sourceDir = null;
     public static volatile ClassLoader classLoader = null;
-    public static final String issue = "Your Telegram client may be an incompatible version with TeleVip Next. Please download the latest version that is compatible with TeleVip Next.";
+    public static final String issue = "Your Telegram client may be an incompatible version with TeleVip Safe. Please download the latest version that is compatible with TeleVip Safe.";
 
     private static volatile WeakReference<Activity> currentActivity;
 

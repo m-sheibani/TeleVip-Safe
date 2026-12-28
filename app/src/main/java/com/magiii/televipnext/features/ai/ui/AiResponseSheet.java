@@ -2295,7 +2295,7 @@ public final class AiResponseSheet {
 
         void copyToClipboard(String text) {
             if (TextUtils.isEmpty(text)) return;
-            if (AndroidHelpers.copyToClipboard(activity, "TeleVip Next AI", text)) {
+            if (AndroidHelpers.copyToClipboard(activity, "TeleVip Safe AI", text)) {
                 showToast(Translator.get(Keys.AiCopied), false);
             }
         }

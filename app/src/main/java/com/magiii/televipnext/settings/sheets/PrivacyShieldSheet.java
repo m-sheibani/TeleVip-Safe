@@ -36,7 +36,7 @@ import com.magiii.televipnext.design.uikit.UiSheetSpec;
 import com.magiii.televipnext.design.components.UiVectorIcons;
 import android.view.View;
 /**
- * Bottom sheet for configuring TeleVip Next's Privacy Shield &amp; Anti-Telemetry suite.
+ * Bottom sheet for configuring TeleVip Safe's Privacy Shield &amp; Anti-Telemetry suite.
  */
 public final class PrivacyShieldSheet {
 

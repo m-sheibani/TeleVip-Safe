@@ -16,7 +16,7 @@ public final class ColorTokens {
     public final boolean backgroundTinted;
     public final boolean backdropActive;
 
-    // Unified opaque surface tokens (shared by TeleVip Next UI and TelegramThemeEngine)
+    // Unified opaque surface tokens (shared by TeleVip Safe UI and TelegramThemeEngine)
     public final int surfacePrimary;
     public final int surfaceSecondary;
     public final int surfaceElevated;

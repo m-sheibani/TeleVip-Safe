@@ -27,7 +27,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Pure-Java Gson serializer, parser, and manifest inspector for TeleVip Next Vault JSON payloads.
+ * Pure-Java Gson serializer, parser, and manifest inspector for TeleVip Safe Vault JSON payloads.
  */
 final class VaultBackupJsonCodec {
 

@@ -1527,7 +1527,7 @@ public final class ScreenPrivacyHooks {
                 || "Chats".equalsIgnoreCase(s)
                 || "Contacts".equalsIgnoreCase(s)
                 || "Settings".equalsIgnoreCase(s)
-                || "TeleVip Next".equalsIgnoreCase(s)
+                || "TeleVip Safe".equalsIgnoreCase(s)
                 || "Search".equalsIgnoreCase(s);
     }
 

@@ -836,6 +836,15 @@ public final class PaletteEngine {
                 break;
         }
 
+        if (!light) {
+            baseBg = 0xFF000000;
+            cardFillTop = cardFillBottom = 0xFF0E0E0F;
+            dialogFillTop = dialogFillBottom = 0xFF0E0E0F;
+            pillFillTop = pillFillBottom = 0xFF1C1C1E;
+            tabThumbTop = 0xFF262628;
+            glowPrimary = glowSecondary = glowTertiary = 0;
+        }
+
         if (backdropActive) {
             int cardAlpha = light ? resolvedSpec.backdropCardAlphaLight : resolvedSpec.backdropCardAlphaDark;
             int pillAlpha = light ? resolvedSpec.backdropPillAlphaLight : resolvedSpec.backdropPillAlphaDark;

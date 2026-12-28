@@ -13,7 +13,7 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Pure-Java Single Source of Truth defining the complete 4-tab TeleVip Next Settings screen tree:
+ * Pure-Java Single Source of Truth defining the complete 4-tab TeleVip Safe Settings screen tree:
  * entry cards, section cards, typed rows (switches with declarative dependencies/confirmations,
  * expandable switch groups, inline pickers, and sheet rows), footnotes, and conditional visibility.
  *
@@ -244,7 +244,6 @@ public final class SettingsScreenSchema {
                                 RowSpec.sheet(Keys.DeletedMessages),
                                 RowSpec.toggle(Keys.EditHistory),
                                 RowSpec.toggle(Keys.LocalMessageEdit),
-                                RowSpec.sheet(Keys.Translator),
                                 RowSpec.toggle(Keys.RevealSpoilers),
                                 RowSpec.group(Keys.MessageMetadata)
                         )),
@@ -273,8 +272,6 @@ public final class SettingsScreenSchema {
         ));
 
         TabSpec appearanceTab = new TabSpec(FeatureSpec.Tab.APPEARANCE.index, Arrays.asList(
-                entryCard(Keys.DesignStudio, Keys.DesignStudioDesc, 0,
-                        CoreFeatureCatalog.BadgeIcon.PALETTE, Visibility.ALWAYS),
                 section(Keys.InterfaceLayoutSettings,
                         Arrays.asList(
                                 RowSpec.textInput(Keys.CustomAppTitle, Keys.CustomAppTitleHint,
@@ -304,8 +301,6 @@ public final class SettingsScreenSchema {
         ));
 
         TabSpec toolsTab = new TabSpec(FeatureSpec.Tab.TOOLS.index, Arrays.asList(
-                entryCard(Keys.AiSettings, Keys.AiSettingsDesc, 0xFF7C4DFF,
-                        CoreFeatureCatalog.BadgeIcon.SPARKLES, Visibility.ALWAYS),
                 section(Keys.PremiumSettings,
                         Arrays.asList(
                                 RowSpec.picker(Keys.LocalPremium,

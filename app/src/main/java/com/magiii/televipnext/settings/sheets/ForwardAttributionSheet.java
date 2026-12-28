@@ -318,7 +318,7 @@ public final class ForwardAttributionSheet {
                 "Alice",
                 "https://t.me/alice",
                 true,
-                "TeleVip Next Chat",
+                "TeleVip Safe Chat",
                 "https://t.me/televipnext/1017577",
                 1017577,
                 System.currentTimeMillis() / 1000L,

@@ -24,7 +24,7 @@ import com.magiii.televipnext.core.utils.MainThread;
 import com.magiii.televipnext.core.utils.ModuleStorage;
 
 /**
- * Bounded, privacy-sanitized ring buffer for recent TeleVip Next warnings and errors.
+ * Bounded, privacy-sanitized ring buffer for recent TeleVip Safe warnings and errors.
  * Collapses consecutive duplicate errors into repeat counters ({@code ×N}) so burst loops
  * never evict earlier root-cause errors, and persists asynchronously to
  * {@code TeleVipNext/recent_errors.log} so errors survive crashes and app restarts.

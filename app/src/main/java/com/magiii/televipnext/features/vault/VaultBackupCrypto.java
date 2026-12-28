@@ -24,7 +24,7 @@ import javax.crypto.spec.SecretKeySpec;
 
 /**
  * Pure-Java authenticated encryption envelope ({@code TVNV1\0}) for portable password-protected
- * TeleVip Next Vault backups.
+ * TeleVip Safe Vault backups.
  * <p>
  * Layout (40-byte header bound in full as GCM AAD, big-endian):
  * <ul>

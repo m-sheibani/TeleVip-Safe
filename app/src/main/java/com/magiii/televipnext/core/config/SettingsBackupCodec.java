@@ -31,7 +31,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Pure-Java portable export/import codec for TeleVip Next app-wide Settings configurations.
+ * Pure-Java portable export/import codec for TeleVip Safe app-wide Settings configurations.
  * <p>
  * Strict architectural boundary:
  * <ul>
@@ -577,7 +577,7 @@ public final class SettingsBackupCodec {
         if ("televipnext_vault".equals(format)) {
             return ParseResult.invalid(true, false);
         }
-        if (!FORMAT_ID.equals(format)) {
+        if (!FORMAT_ID.equals(format) && !"televip_settings".equals(format)) {
             return ParseResult.invalid(false, false);
         }
 

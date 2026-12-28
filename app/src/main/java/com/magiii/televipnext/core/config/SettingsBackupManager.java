@@ -39,7 +39,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Map;
 
 /**
- * Runtime coordinator for exporting, saving, and atomically restoring portable TeleVip Next
+ * Runtime coordinator for exporting, saving, and atomically restoring portable TeleVip Safe
  * app-wide Settings configurations via {@link SettingsBackupCodec} and {@link ConfigPreferences}.
  */
 public final class SettingsBackupManager {
@@ -83,7 +83,7 @@ public final class SettingsBackupManager {
     }
 
     /**
-     * Resets all TeleVip Next settings back to clean defaults (FR-058) while keeping personal
+     * Resets all TeleVip Safe settings back to clean defaults (FR-058) while keeping personal
      * account data (Vault SQLite database, Bookmarks, Hidden Chats Vault, Pinned Chats) untouched.
      */
     public static boolean factoryResetAllSettings() {

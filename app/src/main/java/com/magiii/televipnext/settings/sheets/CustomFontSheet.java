@@ -136,7 +136,7 @@ public final class CustomFontSheet {
             previewCard.addView(prevHeader);
 
             TextView prevBold = createPreviewLine(activity, p.textPrimary, 16.5f);
-            prevBold.setText("TeleVip Next — Bold Header 2026");
+            prevBold.setText("TeleVip Safe — Bold Header 2026");
             TextView prevReg = createPreviewLine(activity, p.textPrimary, 14.5f);
             prevReg.setText("The quick brown fox · Tiếng Việt · Привет · 123,456 \uD83D\uDE80\u2728");
             TextView prevItalic = createPreviewLine(activity, p.textSecondary, 14f);

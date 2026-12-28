@@ -680,7 +680,7 @@ public final class ChatHistoryExporter {
         out.write("<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">");
         out.write("<title>");
         out.write(safeTitle);
-        out.write(" - TeleVip Next Export</title>");
+        out.write(" - TeleVip Safe Export</title>");
         out.write("<style>");
         out.write(":root{color-scheme:light dark;--bg:#f2f4f8;--card:#fff;--out:#dcf4ff;--in:#fff;--fg:#111827;--muted:#6b7280;--accent:#2a85ff;--del:#dc2626}");
         out.write("@media(prefers-color-scheme:dark){:root{--bg:#0e131b;--card:#171f2b;--out:#1d3a5c;--in:#1b2432;--fg:#f3f4f6;--muted:#9ca3af;--accent:#5ab0ff;--del:#f87171}}");

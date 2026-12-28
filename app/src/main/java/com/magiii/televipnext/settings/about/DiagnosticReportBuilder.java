@@ -393,7 +393,7 @@ public final class DiagnosticReportBuilder {
         if (snap == null) return "";
         StringBuilder sb = new StringBuilder();
         sb.append("==========================================\n");
-        sb.append("  TeleVip Next — Diagnostic Report\n");
+        sb.append("  TeleVip Safe — Diagnostic Report\n");
         sb.append("==========================================\n");
         if (metadata != null && !metadata.reportId.isEmpty()) {
             appendAlignedLine(sb, "Report ID", metadata.reportId);
@@ -700,9 +700,9 @@ public final class DiagnosticReportBuilder {
             ReportMetadata metadata,
             boolean includeFeatures,
             boolean includeLogs) {
-        if (snap == null) return "🐞 TeleVip Next — Bug Report";
+        if (snap == null) return "🐞 TeleVip Safe — Bug Report";
         StringBuilder sb = new StringBuilder();
-        sb.append("🐞 TeleVip Next — Bug Report");
+        sb.append("🐞 TeleVip Safe — Bug Report");
         if (metadata != null && !metadata.reportId.isEmpty()) {
             sb.append(" [").append(metadata.reportId).append(']');
         }

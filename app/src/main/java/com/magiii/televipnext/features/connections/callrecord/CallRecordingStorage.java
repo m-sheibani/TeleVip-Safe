@@ -23,7 +23,7 @@ import java.util.Locale;
  */
 public final class CallRecordingStorage {
 
-    private static final String FOLDER_NAME = "TeleVip Next";
+    private static final String FOLDER_NAME = "TeleVip Safe";
     private static final String UPLOAD_STAGE_DIR_NAME = "televip_callrec_upload";
     static final long STAGED_UPLOAD_TTL_MS = 24L * 60L * 60L * 1000L;
 

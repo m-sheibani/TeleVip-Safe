@@ -12,7 +12,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Pure-Java popup child-ordering planner for TeleVip Next's injected menu sections.
+ * Pure-Java popup child-ordering planner for TeleVip Safe's injected menu sections.
  * Supports both legacy action-bar menus ({@link #planOrder}) and unified Main/Chat/Message
  * menus with optional native + TeleVip cross-interleaving ({@link #planUnifiedOrder}).
  */
@@ -171,7 +171,7 @@ public final class PopupMenuOrdering {
 
     /**
      * Plans child order and divider visibility for unified menus containing both Telegram native
-     * items and TeleVip Next items. When {@code interleaved} is {@code false}, native items stay
+     * items and TeleVip Safe items. When {@code interleaved} is {@code false}, native items stay
      * above {@code TELEVIP_DIVIDER} and TeleVip items sit below it with {@code HUB} strictly last.
      * When {@code interleaved} is {@code true}, pinned native and TeleVip items appear together
      * in exact {@code orderedDirectIds} order and {@code TELEVIP_DIVIDER} moves right before {@code HUB}.

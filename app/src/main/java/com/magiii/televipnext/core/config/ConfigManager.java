@@ -118,7 +118,7 @@ import java.util.Set;
 import java.util.function.Function;
 
 /**
- * Central catalog of TeleVip Next {@link ConfigItem} entries loaded from {@link ConfigPreferences}.
+ * Central catalog of TeleVip Safe {@link ConfigItem} entries loaded from {@link ConfigPreferences}.
  * Native mutual-exclusion logic lives in {@link NativeMutualExclusionEngine}; hook bootstrapping
  * and unified live-UI refresh dispatch live in {@link FeatureHookBootstrapper}.
  */

@@ -39,7 +39,7 @@ import com.magiii.televipnext.core.utils.MainThread;
 import com.magiii.televipnext.features.ui.wallpaper.ChatWallpaperConfig;
 import com.magiii.televipnext.features.ui.wallpaper.ChatWallpaperEngine;
 /**
- * Unified live Theme &amp; Surface Engine projecting TeleVip Next's active Design Studio style
+ * Unified live Theme &amp; Surface Engine projecting TeleVip Safe's active Design Studio style
  * ({@link SurfaceMaterial}, optional Atmosphere accent tint, and Pure AMOLED Black) directly onto
  * Telegram's native {@code Theme} color table ({@code Theme.currentColors}) with zero per-frame
  * overhead, WCAG contrast guards, instant live updates via {@link Theme#refreshCurrentThemeColors()},
