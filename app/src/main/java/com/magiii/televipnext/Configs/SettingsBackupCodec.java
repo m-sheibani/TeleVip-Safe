@@ -120,6 +120,7 @@ public final class SettingsBackupCodec {
         allow(Keys.PreventMedia, ValueType.BOOLEAN, CAT_MEDIA);
         allow(Keys.EnableSavingStories, ValueType.BOOLEAN, CAT_MEDIA);
         allow(Keys.EnableVoiceMessageSaving, ValueType.BOOLEAN, CAT_MEDIA);
+        allow(Keys.DefaultVideoSpeed, ValueType.BOOLEAN, CAT_MEDIA);
         allow(Keys.ShowMediaFileSize, ValueType.BOOLEAN, CAT_MEDIA);
         allow(Keys.MediaFileSizePhoto, ValueType.BOOLEAN, CAT_MEDIA);
         allow(Keys.MediaFileSizeVideo, ValueType.BOOLEAN, CAT_MEDIA);

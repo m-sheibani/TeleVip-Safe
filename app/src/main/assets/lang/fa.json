@@ -211,6 +211,8 @@
   "EnableNewsFeed": "فعال‌سازی فید اخبار",
   "EnableSavingStories": "فعال کردن ذخیره استوری",
   "EnableSavingStoriesDesc": "امکان ذخیره مستقیم استوری‌ها در دستگاه",
+  "DefaultVideoSpeed": "پخش ویدیو با سرعت ۱.۵ برابر",
+  "DefaultVideoSpeedDesc": "ویدیوهایی که سرعت ذخیره‌شده ندارند با سرعت ۱.۵ برابر پخش می‌شوند",
   "EnableVoiceMessageSaving": "فعال کردن ذخیره پیام‌های صوتی",
   "EnableVoiceMessageSavingDesc": "ذخیره مستقیم پیام‌های صوتی به عنوان فایل صوتی",
   "ExperimentalSettings": "آزمایشی",

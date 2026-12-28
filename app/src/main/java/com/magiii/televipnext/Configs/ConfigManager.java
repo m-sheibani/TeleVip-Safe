@@ -52,6 +52,7 @@ import com.magiii.televipnext.features.messages.ForwardedMessageDate;
 import com.magiii.televipnext.features.messages.MessageTimeModifier;
 import com.magiii.televipnext.features.messages.ShowDeletedMessages;
 import com.magiii.televipnext.features.otherFeatures.AlwaysSaveMedia;
+import com.magiii.televipnext.features.media.DefaultVideoSpeed;
 import com.magiii.televipnext.features.otherFeatures.CopyNameHook;
 import com.magiii.televipnext.features.otherFeatures.EditOnlineTextView;
 import com.magiii.televipnext.features.otherFeatures.ChatHook;
@@ -122,6 +123,7 @@ public class ConfigManager {
     public static ConfigItem preventMedia;
     public static ConfigItem enableSavingStories;
     public static ConfigItem enableVoiceMessageSaving;
+    public static ConfigItem defaultVideoSpeed;
     public static ConfigItem showMediaFileSize;
 
     //UI
@@ -322,6 +324,9 @@ public class ConfigManager {
 
         enableVoiceMessageSaving = bindNative(new ConfigItem(ConfigItem.SWITCH, Keys.EnableVoiceMessageSaving, ConfigPreferences.getBoolean(Keys.EnableVoiceMessageSaving), VoiceToMusicHook::init));
         items.add(enableVoiceMessageSaving);
+
+        defaultVideoSpeed = new ConfigItem(ConfigItem.SWITCH, Keys.DefaultVideoSpeed, ConfigPreferences.getBoolean(Keys.DefaultVideoSpeed), DefaultVideoSpeed::init);
+        items.add(defaultVideoSpeed);
 
         showMediaFileSize = bindNative(new ConfigItem(ConfigItem.TEXT, Keys.ShowMediaFileSize, MediaFileSizeConfig.isEnabled(), ShowMediaFileSize::init));
         items.add(showMediaFileSize);

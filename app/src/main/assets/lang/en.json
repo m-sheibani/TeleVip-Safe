@@ -211,6 +211,8 @@
   "EnableNewsFeed": "Enable News Feed",
   "EnableSavingStories": "Enable Saving Stories",
   "EnableSavingStoriesDesc": "Enables saving stories directly to your device",
+  "DefaultVideoSpeed": "Play videos at 1.5x",
+  "DefaultVideoSpeedDesc": "Videos without a saved speed start at 1.5x",
   "EnableVoiceMessageSaving": "Enable Saving Voice Messages",
   "EnableVoiceMessageSavingDesc": "Save voice messages directly as audio files",
   "ExperimentalSettings": "Experimental",
