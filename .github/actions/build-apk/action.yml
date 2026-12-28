@@ -45,6 +45,11 @@ runs:
         ./gradlew :app:testDebugUnitTest :embedded:patcher:test --no-daemon
         python3 -m unittest discover -s .github/scripts -p "test_*.py" -v
 
+    - name: List failed tests
+      shell: bash
+      run: |
+        grep -h -A1 "<testcase " app/build/test-results/*/*.xml | grep -B1 "<failure" | grep "<testcase" | sed "s/^ */::error::/" || true
+
     - name: Decode release keystore
       id: keystore
       shell: bash
