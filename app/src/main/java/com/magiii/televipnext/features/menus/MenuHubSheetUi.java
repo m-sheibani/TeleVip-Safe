@@ -31,6 +31,7 @@ import com.magiii.televipnext.settings.SettingsManager;
 import com.magiii.televipnext.telegram.virtuals.actionbar.TelegramDrawableResolver;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -1576,15 +1577,6 @@ final class MenuHubSheetUi {
      * with inline Hidden restore; Normal mode splits live items into Card 1 (In-Hub) and
      * Card 2 (Pinned), with inline collapsed Hidden on the last active card.
      */
-    private static final int PRIMARY_LIMIT = 5;
-    private static final String[] PRIMARY_MESSAGE_IDS = {
-            MenuHubConfig.MSG_SAVE_TO_SAVED,
-            MenuHubConfig.MSG_FORWARD_NO_QUOTE,
-            MenuHubConfig.MSG_REPEAT,
-            MenuHubConfig.MSG_COPY_PART,
-            MenuHubConfig.MSG_BOOKMARK,
-    };
-
     static void renderUnifiedHubContent(
             Activity activity,
             UiBottomSheet sheet,
@@ -1633,262 +1625,18 @@ final class MenuHubSheetUi {
                         if (onAfterMutation != null) onAfterMutation.run();
                         rerender.run();
                     });
-
-            List<UnifiedHubEntry> safeEdit = editItems != null ? new ArrayList<>(editItems) : new ArrayList<>();
-            List<String> editOrder = MenuHubConfig.getOrderedIds(hubHolder[0], scope, editLiveNativeIds);
-            safeEdit.sort(java.util.Comparator.comparingInt(e -> {
-                int idx = editOrder.indexOf(e.id);
-                return idx >= 0 ? idx : Integer.MAX_VALUE;
-            }));
-            List<UnifiedHubEntry> active = new ArrayList<>();
-            List<String> visibleIds = new ArrayList<>();
-            List<UnifiedHubEntry> hidden = new ArrayList<>();
-            for (UnifiedHubEntry e : safeEdit) {
-                if (MenuHubConfig.isHidden(hubHolder[0], scope, e.id)) {
-                    hidden.add(e);
-                } else {
-                    active.add(e);
-                    visibleIds.add(e.id);
-                }
-            }
-
-            String countLabel = hidden.isEmpty()
-                    ? String.valueOf(active.size())
-                    : (active.size() + "/" + safeEdit.size());
-            LinearLayout card = createBrandGroupCard(
-                    activity, p, mediumTf, rtl,
-                    editCardTitle, true, 0, 0, countLabel,
-                    Translator.get(Keys.MsgMenuHideNativeHint));
-
-            if (!active.isEmpty()) {
-                List<HubActionItem> rows = new ArrayList<>(active.size());
-                for (int i = 0; i < active.size(); i++) {
-                    final UnifiedHubEntry entry = active.get(i);
-                    rows.add(HubActionItem.builder(entry.label, entry.accentColor)
-                            .badge(entry.badgeText)
-                            .disabledSettingKey(entry.disabledSettingKey)
-                            .directIcon(entry.directIconRes)
-                            .directDrawable(entry.directDrawable)
-                            .icons(entry.iconNames, entry.fallbackVectorIcon)
-                            .brandGhost(entry.useBrandGhost)
-                            .danger(entry.danger)
-                            .telegramNative(entry.isTelegramNative)
-                            .pinning(
-                                    () -> MenuHubConfig.isPinned(hubHolder[0], scope, entry.id),
-                                    () -> {
-                                        boolean nowPinned = MenuHubConfig.togglePin(hubHolder[0], scope, entry.id);
-                                        MenuHubConfig.save(hubHolder[0]);
-                                        if (onAfterMutation != null) onAfterMutation.run();
-                                        if (syncReset[0] != null) syncReset[0].run();
-                                        return nowPinned;
-                                    })
-                            .onHide(() -> {
-                                MenuHubConfig.setHidden(hubHolder[0], scope, entry.id, true);
-                                MenuHubConfig.save(hubHolder[0]);
-                                if (onAfterMutation != null) onAfterMutation.run();
-                                rerender.run();
-                            })
-                            .reorder(
-                                    i > 0,
-                                    i + 1 < active.size(),
-                                    () -> {
-                                        if (MenuHubConfig.moveItem(hubHolder[0], scope, visibleIds, entry.id, -1, editLiveNativeIds)) {
-                                            MenuHubConfig.save(hubHolder[0]);
-                                            if (onAfterMutation != null) onAfterMutation.run();
-                                            rerender.run();
-                                        }
-                                    },
-                                    () -> {
-                                        if (MenuHubConfig.moveItem(hubHolder[0], scope, visibleIds, entry.id, 1, editLiveNativeIds)) {
-                                            MenuHubConfig.save(hubHolder[0]);
-                                            if (onAfterMutation != null) onAfterMutation.run();
-                                            rerender.run();
-                                        }
-                                    },
-                                    () -> {
-                                        if (MenuHubConfig.moveItem(hubHolder[0], scope, visibleIds, entry.id, Integer.MIN_VALUE, editLiveNativeIds)) {
-                                            MenuHubConfig.save(hubHolder[0]);
-                                            if (onAfterMutation != null) onAfterMutation.run();
-                                            rerender.run();
-                                        }
-                                    },
-                                    () -> {
-                                        if (MenuHubConfig.moveItem(hubHolder[0], scope, visibleIds, entry.id, Integer.MAX_VALUE, editLiveNativeIds)) {
-                                            MenuHubConfig.save(hubHolder[0]);
-                                            if (onAfterMutation != null) onAfterMutation.run();
-                                            rerender.run();
-                                        }
-                                    })
-                            .build());
-                }
-                addActionList(activity, sheet, p, mediumTf, rtl, card, rows, true, false);
-            } else {
-                addInlineCardHint(activity, card, p, rtl, Translator.get(Keys.MenuHubAllHiddenHint));
-            }
-
-            if (!hidden.isEmpty()) {
-                List<HubActionItem> hiddenRows = new ArrayList<>(hidden.size());
-                for (UnifiedHubEntry entry : hidden) {
-                    hiddenRows.add(HubActionItem.builder(entry.label, entry.accentColor)
-                            .badge(entry.badgeText)
-                            .disabledSettingKey(entry.disabledSettingKey)
-                            .directIcon(entry.directIconRes)
-                            .directDrawable(entry.directDrawable)
-                            .icons(entry.iconNames, entry.fallbackVectorIcon)
-                            .brandGhost(entry.useBrandGhost)
-                            .danger(entry.danger)
-                            .telegramNative(entry.isTelegramNative)
-                            .onRestore(() -> {
-                                MenuHubConfig.setHidden(hubHolder[0], scope, entry.id, false);
-                                MenuHubConfig.save(hubHolder[0]);
-                                if (onAfterMutation != null) onAfterMutation.run();
-                                rerender.run();
-                            })
-                            .build());
-                }
-                addInlineDisabledSection(
-                        activity, sheet, p, mediumTf, rtl, card,
-                        scopeKey + "_edit_hidden", hiddenRows, true, true, expandState);
-            }
-
-            sheet.content.addView(card, UiSheetComponents.matchWrap());
+            addDragSections(activity, sheet, p, mediumTf, rtl, scope, hubHolder,
+                    editItems, editLiveNativeIds, () -> {
+                        MenuHubConfig.save(hubHolder[0]);
+                        if (onAfterMutation != null) onAfterMutation.run();
+                        rerender.run();
+                    });
         } else {
-            int beforeTop = sheet.content.getChildCount();
             if (topSlot != null) {
                 topSlot.run();
             }
-            boolean hasContentAbove = sheet.content.getChildCount() > beforeTop;
-
-            List<UnifiedHubEntry> safeNormal = normalItems != null ? normalItems : new ArrayList<>();
-            List<UnifiedHubEntry> inHub = new ArrayList<>();
-            List<UnifiedHubEntry> pinned = new ArrayList<>();
-            List<UnifiedHubEntry> hidden = new ArrayList<>();
-            for (UnifiedHubEntry e : safeNormal) {
-                if (MenuHubConfig.isHidden(hubHolder[0], scope, e.id)) {
-                    hidden.add(e);
-                } else if (MenuHubConfig.isPinned(hubHolder[0], scope, e.id)) {
-                    pinned.add(e);
-                } else {
-                    inHub.add(e);
-                }
-            }
-
-            // Re-sort pinned and inHub using current unified state so toggling pin moves items into exact order
-            List<String> normLiveIds = new ArrayList<>(safeNormal.size());
-            Set<String> normLiveNativeIds = new HashSet<>();
-            for (UnifiedHubEntry e : safeNormal) {
-                normLiveIds.add(e.id);
-                if (e.isTelegramNative) normLiveNativeIds.add(e.id);
-            }
-            List<String> orderedIds = MenuHubConfig.getOrderedIds(
-                    hubHolder[0], scope, new ArrayList<>(normLiveNativeIds));
-            java.util.Comparator<UnifiedHubEntry> byOrder = java.util.Comparator.comparingInt(e -> {
-                int idx = orderedIds.indexOf(e.id);
-                return idx >= 0 ? idx : Integer.MAX_VALUE;
-            });
-            inHub.sort(byOrder);
-            pinned.sort(byOrder);
-            hidden.sort(byOrder);
-
-            List<UnifiedHubEntry> primary = new ArrayList<>(PRIMARY_LIMIT);
-            List<UnifiedHubEntry> candidates = new ArrayList<>(inHub);
-            candidates.addAll(pinned);
-            // Items the user pinned by hand always come first.
-            MenuHubConfig.State st = hubHolder[0];
-            for (UnifiedHubEntry e : pinned) {
-                if (!MenuHubConfig.defaultPinned(scope, e.id)) primary.add(e);
-            }
-            if (scope == MenuHubConfig.Scope.MESSAGE
-                    && MenuHubConfig.countCustomizations(st, scope) == 0) {
-                for (String id : PRIMARY_MESSAGE_IDS) {
-                    for (UnifiedHubEntry e : candidates) {
-                        if (id.equals(e.id) && !primary.contains(e)) primary.add(e);
-                    }
-                }
-            }
-            for (UnifiedHubEntry e : candidates) {
-                if (primary.size() >= PRIMARY_LIMIT) break;
-                if (!primary.contains(e)) primary.add(e);
-            }
-            List<UnifiedHubEntry> more = new ArrayList<>(candidates);
-            more.removeAll(primary);
-
-            LinearLayout card = UiSheetComponents.createCard(activity, p);
-            if (!primary.isEmpty()) {
-                addActionList(activity, sheet, p, mediumTf, rtl, card,
-                        buildNormalUnifiedRows(primary, scope, hubHolder, onAfterMutation, rerender),
-                        false, false);
-            } else if (!hidden.isEmpty()) {
-                addInlineCardHint(activity, card, p, rtl, Translator.get(Keys.MenuHubAllHiddenHint));
-            }
-
-            boolean hasNotEnabled = notEnabledItems != null && !notEnabledItems.isEmpty();
-            if (!more.isEmpty() || !hidden.isEmpty() || hasNotEnabled) {
-                card.addView(createFullHairline(activity, p));
-                LinearLayout moreRow = new LinearLayout(activity);
-                moreRow.setLayoutDirection(rtl ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
-                moreRow.setGravity(Gravity.CENTER_VERTICAL);
-                moreRow.setMinimumHeight(UiSheetComponents.dp(activity, 48));
-                int padH = UiSheetComponents.dp(activity, 14);
-                moreRow.setPadding(padH, 0, padH, 0);
-                moreRow.setBackground(UiDesign.createRowRipple(p.ripple));
-                TextView moreTv = new TextView(activity);
-                moreTv.setText("More");
-                moreTv.setTextColor(p.textPrimary);
-                moreTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14.5f);
-                moreTv.setTypeface(mediumTf);
-                moreTv.setPaddingRelative(UiSheetComponents.dp(activity, 46), 0, 0, 0);
-                moreRow.addView(moreTv, new LinearLayout.LayoutParams(
-                        0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-                ImageView chevron = new ImageView(activity);
-                chevron.setImageDrawable(UiVectorIcons.chevronDown(p.textSecondary));
-                moreRow.addView(chevron, new LinearLayout.LayoutParams(
-                        UiSheetComponents.dp(activity, 18), UiSheetComponents.dp(activity, 18)));
-                card.addView(moreRow, UiSheetComponents.matchWrap());
-
-                String moreKey = scopeKey + "_more";
-                attachExpandableAccordion(activity, p, card, moreRow, chevron, moreKey,
-                        isInitiallyExpanded(expandState, moreKey, false), expandState, body -> {
-                            addActionList(activity, sheet, p, mediumTf, rtl, body,
-                                    buildNormalUnifiedRows(more, scope, hubHolder, onAfterMutation, rerender),
-                                    false, false);
-                            if (!hidden.isEmpty()) {
-                                List<HubActionItem> hiddenRows = new ArrayList<>(hidden.size());
-                                for (UnifiedHubEntry entry : hidden) {
-                                    hiddenRows.add(HubActionItem.builder(entry.label, entry.accentColor)
-                                            .badge(entry.badgeText)
-                                            .disabledSettingKey(entry.disabledSettingKey)
-                                            .directIcon(entry.directIconRes)
-                                            .directDrawable(entry.directDrawable)
-                                            .icons(entry.iconNames, entry.fallbackVectorIcon)
-                                            .brandGhost(entry.useBrandGhost)
-                                            .danger(entry.danger)
-                                            .telegramNative(entry.isTelegramNative)
-                                            .onClick(entry.onClick)
-                                            .build());
-                                }
-                                addInlineDisabledSection(activity, sheet, p, mediumTf, rtl, body,
-                                        scopeKey + "_normal_hidden", hiddenRows, false, false, expandState);
-                            }
-                            if (hasNotEnabled) {
-                                List<HubActionItem> promptRows = new ArrayList<>(notEnabledItems.size());
-                                for (UnifiedHubEntry entry : notEnabledItems) {
-                                    promptRows.add(HubActionItem.builder(entry.label, entry.accentColor)
-                                            .disabledSettingKey(entry.disabledSettingKey)
-                                            .directIcon(entry.directIconRes)
-                                            .directDrawable(entry.directDrawable)
-                                            .icons(entry.iconNames, entry.fallbackVectorIcon)
-                                            .brandGhost(entry.useBrandGhost)
-                                            .danger(entry.danger)
-                                            .build());
-                                }
-                                addActionList(activity, sheet, p, mediumTf, rtl, body, promptRows, false, true);
-                            }
-                        });
-            }
-            sheet.content.addView(card,
-                    hasContentAbove ? UiSheetComponents.topMarginLp(activity, 10) : UiSheetComponents.matchWrap());
-
+            addSimpleMenu(activity, sheet, p, mediumTf, rtl, scope, hubHolder,
+                    normalItems, onAfterMutation, rerender);
             if (bottomDrawers != null) {
                 bottomDrawers.run();
             }
@@ -1897,6 +1645,369 @@ final class MenuHubSheetUi {
         if (isReRender) {
             sheet.setActiveScrollY(savedScrollY);
         }
+    }
+
+    // -------------------------------------------------------------------------
+    // Simple menu: round toggles on top, a short list below
+    // -------------------------------------------------------------------------
+
+    private static boolean isToggle(String id) {
+        return id != null && (id.endsWith(".ghost_mode") || id.endsWith(".dnd")
+                || id.endsWith(".screen_privacy"));
+    }
+
+    private static void addSimpleMenu(
+            Activity activity,
+            UiBottomSheet sheet,
+            UiDesign.Palette p,
+            Typeface mediumTf,
+            boolean rtl,
+            MenuHubConfig.Scope scope,
+            MenuHubConfig.State[] hubHolder,
+            List<UnifiedHubEntry> items,
+            Runnable onAfterMutation,
+            Runnable rerender) {
+        List<String> order = MenuHubConfig.getOrderedIds(
+                hubHolder[0], scope, Collections.<String>emptyList());
+        List<UnifiedHubEntry> visible = new ArrayList<>();
+        if (items != null) {
+            for (UnifiedHubEntry e : items) {
+                // Pinned items already live in Telegram's own menu.
+                if (!MenuHubConfig.isHidden(hubHolder[0], scope, e.id)
+                        && !MenuHubConfig.isPinned(hubHolder[0], scope, e.id)) {
+                    visible.add(e);
+                }
+            }
+        }
+        visible.sort(java.util.Comparator.comparingInt(e -> {
+            int index = order.indexOf(e.id);
+            return index >= 0 ? index : Integer.MAX_VALUE;
+        }));
+
+        List<UnifiedHubEntry> toggles = new ArrayList<>();
+        List<UnifiedHubEntry> rows = new ArrayList<>();
+        UnifiedHubEntry settings = null;
+        for (UnifiedHubEntry e : visible) {
+            if (MenuHubConfig.MAIN_TELEVIP_SETTINGS.equals(e.id)) {
+                settings = e;
+            } else if (isToggle(e.id)) {
+                toggles.add(e);
+            } else {
+                rows.add(e);
+            }
+        }
+
+        if (!toggles.isEmpty()) {
+            LinearLayout strip = new LinearLayout(activity);
+            strip.setLayoutDirection(rtl ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
+            for (UnifiedHubEntry e : toggles) {
+                strip.addView(buildToggleTile(activity, sheet, p, e),
+                        new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            }
+            sheet.content.addView(strip, UiSheetComponents.topMarginLp(activity, 6));
+        }
+
+        if (settings != null) {
+            rows.add(UnifiedHubEntry.builder(settings.id, "Settings", settings.accentColor)
+                    .icons(new String[]{"msg_settings"}, settings.fallbackVectorIcon)
+                    .onClick(settings.onClick)
+                    .build());
+        }
+        if (!rows.isEmpty()) {
+            LinearLayout card = UiSheetComponents.createCard(activity, p);
+            addActionList(activity, sheet, p, mediumTf, rtl, card,
+                    buildNormalUnifiedRows(rows, scope, hubHolder, onAfterMutation, rerender),
+                    false, false);
+            sheet.content.addView(card, UiSheetComponents.topMarginLp(activity, 12));
+        }
+    }
+
+    private static View buildToggleTile(
+            Activity activity, UiBottomSheet sheet, UiDesign.Palette p, UnifiedHubEntry e) {
+        boolean active = Translator.get(Keys.CopyAttrOn).equals(e.badgeText);
+        int tint = active ? p.tokens.onAccentText : p.textPrimary;
+
+        LinearLayout tile = new LinearLayout(activity);
+        tile.setOrientation(LinearLayout.VERTICAL);
+        tile.setGravity(Gravity.CENTER_HORIZONTAL);
+
+        ImageView icon = new ImageView(activity);
+        int pad = UiSheetComponents.dp(activity, 16);
+        icon.setPadding(pad, pad, pad, pad);
+        GradientDrawable circle = new GradientDrawable();
+        circle.setShape(GradientDrawable.OVAL);
+        circle.setColor(active ? p.accentBlue : (p.textSecondary & 0x00FFFFFF) | 0x26000000);
+        icon.setBackground(circle);
+        Drawable drawable = null;
+        try {
+            int id = e.iconNames != null
+                    ? TelegramDrawableResolver.resolveDrawableId(e.iconNames) : 0;
+            if (id != 0) {
+                drawable = activity.getDrawable(id).mutate();
+                drawable.setTint(tint);
+            }
+        } catch (Throwable ignored) {}
+        if (drawable == null) {
+            drawable = UiVectorIcons.iconDrawable(e.fallbackVectorIcon, tint);
+        }
+        icon.setImageDrawable(drawable);
+        int size = UiSheetComponents.dp(activity, 58);
+        tile.addView(icon, new LinearLayout.LayoutParams(size, size));
+
+        TextView label = new TextView(activity);
+        label.setText(e.label);
+        label.setTextColor(p.textPrimary);
+        label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
+        label.setGravity(Gravity.CENTER);
+        label.setMaxLines(2);
+        label.setPadding(pad / 4, pad / 2, pad / 4, 0);
+        tile.addView(label, UiSheetComponents.matchWrap());
+
+        tile.setOnClickListener(v -> {
+            v.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
+            sheet.dismiss();
+            if (e.onClick != null) e.onClick.run();
+        });
+        return tile;
+    }
+
+    // -------------------------------------------------------------------------
+    // Customize screen: three sections, drag a handle to move a row
+    // -------------------------------------------------------------------------
+
+    private static final int SECTION_TELEGRAM = 0;
+    private static final int SECTION_HUB = 1;
+    private static final int SECTION_HIDDEN = 2;
+    private static final String[] SECTION_TITLES = {
+            "In Telegram menu", "In TeleVip menu", "Hidden"
+    };
+
+    private static void addDragSections(
+            Activity activity,
+            UiBottomSheet sheet,
+            UiDesign.Palette p,
+            Typeface mediumTf,
+            boolean rtl,
+            MenuHubConfig.Scope scope,
+            MenuHubConfig.State[] hubHolder,
+            List<UnifiedHubEntry> editItems,
+            List<String> liveNativeIds,
+            Runnable onChanged) {
+        List<UnifiedHubEntry> all = editItems != null
+                ? new ArrayList<>(editItems) : new ArrayList<>();
+        List<String> order = MenuHubConfig.getOrderedIds(hubHolder[0], scope, liveNativeIds);
+        all.sort(java.util.Comparator.comparingInt(e -> {
+            int index = order.indexOf(e.id);
+            return index >= 0 ? index : Integer.MAX_VALUE;
+        }));
+
+        LinearLayout list = new LinearLayout(activity);
+        list.setOrientation(LinearLayout.VERTICAL);
+        // Parallel to the list's children: an entry, or an Integer for a section header.
+        List<Object> model = new ArrayList<>();
+        for (int section = SECTION_TELEGRAM; section <= SECTION_HIDDEN; section++) {
+            model.add(section);
+            TextView header = new TextView(activity);
+            header.setText(SECTION_TITLES[section]);
+            header.setTextColor(p.textSecondary);
+            header.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
+            header.setTypeface(mediumTf);
+            header.setGravity(rtl ? Gravity.RIGHT : Gravity.LEFT);
+            header.setPadding(UiSheetComponents.dp(activity, 16), UiSheetComponents.dp(activity, 18),
+                    UiSheetComponents.dp(activity, 16), UiSheetComponents.dp(activity, 8));
+            list.addView(header, UiSheetComponents.matchWrap());
+            for (UnifiedHubEntry e : all) {
+                int own = MenuHubConfig.isHidden(hubHolder[0], scope, e.id) ? SECTION_HIDDEN
+                        : MenuHubConfig.isPinned(hubHolder[0], scope, e.id)
+                        ? SECTION_TELEGRAM : SECTION_HUB;
+                if (own != section) continue;
+                model.add(e);
+                addDragRow(activity, sheet, p, rtl, list, model, e,
+                        section == SECTION_HIDDEN, scope, hubHolder, liveNativeIds, onChanged);
+            }
+        }
+        sheet.content.addView(list, UiSheetComponents.matchWrap());
+    }
+
+    private static void addDragRow(
+            Activity activity,
+            UiBottomSheet sheet,
+            UiDesign.Palette p,
+            boolean rtl,
+            LinearLayout list,
+            List<Object> model,
+            UnifiedHubEntry e,
+            boolean dimmed,
+            MenuHubConfig.Scope scope,
+            MenuHubConfig.State[] hubHolder,
+            List<String> liveNativeIds,
+            Runnable onChanged) {
+        LinearLayout row = new LinearLayout(activity);
+        row.setLayoutDirection(rtl ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setMinimumHeight(UiSheetComponents.dp(activity, 58));
+        row.setPadding(UiSheetComponents.dp(activity, 14), 0, UiSheetComponents.dp(activity, 6), 0);
+        GradientDrawable bg = new GradientDrawable();
+        bg.setCornerRadius(UiSheetComponents.dp(activity, 16));
+        bg.setColor((p.textSecondary & 0x00FFFFFF) | 0x18000000);
+        row.setBackground(bg);
+        row.setAlpha(dimmed ? 0.6f : 1f);
+
+        HubActionItem iconItem = HubActionItem.builder(e.label, e.accentColor)
+                .directIcon(e.directIconRes)
+                .directDrawable(e.directDrawable)
+                .icons(e.iconNames, e.fallbackVectorIcon)
+                .brandGhost(e.useBrandGhost)
+                .danger(e.danger)
+                .telegramNative(e.isTelegramNative)
+                .build();
+        int box = UiSheetComponents.dp(activity, 34);
+        row.addView(buildIconWell(activity, p, rtl, iconItem, 34, 5, false, true),
+                new LinearLayout.LayoutParams(box, box));
+
+        TextView title = new TextView(activity);
+        title.setText(e.label);
+        title.setTextColor(p.textPrimary);
+        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f);
+        title.setMaxLines(2);
+        title.setPaddingRelative(UiSheetComponents.dp(activity, 14), 0, 0, 0);
+        row.addView(title, new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        TextView handle = new TextView(activity);
+        handle.setText("\u2630");
+        handle.setTextColor(p.textSecondary);
+        handle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f);
+        handle.setGravity(Gravity.CENTER);
+        row.addView(handle, new LinearLayout.LayoutParams(
+                UiSheetComponents.dp(activity, 56), UiSheetComponents.dp(activity, 56)));
+
+        LinearLayout.LayoutParams lp = UiSheetComponents.matchWrap();
+        lp.bottomMargin = UiSheetComponents.dp(activity, 4);
+        list.addView(row, lp);
+
+        handle.setOnTouchListener(new View.OnTouchListener() {
+            private float startY;
+            private float fingerY;
+            private int from;
+            private int to;
+            private boolean dragging;
+
+            private float yInList() {
+                int[] location = new int[2];
+                list.getLocationOnScreen(location);
+                return fingerY - location[1];
+            }
+
+            private void update() {
+                row.setTranslationY(yInList() - startY);
+                float center = row.getTop() + row.getHeight() / 2f + row.getTranslationY();
+                int above = 0;
+                for (int i = 0; i < list.getChildCount(); i++) {
+                    View child = list.getChildAt(i);
+                    if (child != row && child.getTop() + child.getHeight() / 2f < center) above++;
+                }
+                to = Math.max(1, above); // nothing goes above the first header
+                float shift = row.getHeight() + UiSheetComponents.dp(activity, 4);
+                for (int i = 0; i < list.getChildCount(); i++) {
+                    if (i == from) continue;
+                    float offset = 0f;
+                    if (i > from && i <= to) offset = -shift;
+                    else if (i < from && i >= to) offset = shift;
+                    list.getChildAt(i).setTranslationY(offset);
+                }
+            }
+
+            private final Runnable autoScroll = new Runnable() {
+                @Override
+                public void run() {
+                    if (!dragging || !row.isAttachedToWindow()) return;
+                    View ancestor = (View) list.getParent();
+                    while (ancestor != null && !(ancestor instanceof android.widget.ScrollView)) {
+                        ancestor = ancestor.getParent() instanceof View
+                                ? (View) ancestor.getParent() : null;
+                    }
+                    if (ancestor != null) {
+                        int[] location = new int[2];
+                        ancestor.getLocationOnScreen(location);
+                        int edge = UiSheetComponents.dp(activity, 72);
+                        int step = UiSheetComponents.dp(activity, 8);
+                        int dy = fingerY < location[1] + edge ? -step
+                                : fingerY > location[1] + ancestor.getHeight() - edge ? step : 0;
+                        if (dy != 0 && ancestor.canScrollVertically(dy)) {
+                            ancestor.scrollBy(0, dy);
+                            update();
+                        }
+                    }
+                    row.postOnAnimation(this);
+                }
+            };
+
+            @Override
+            public boolean onTouch(View v, android.view.MotionEvent event) {
+                fingerY = event.getRawY();
+                switch (event.getActionMasked()) {
+                    case android.view.MotionEvent.ACTION_DOWN:
+                        v.getParent().requestDisallowInterceptTouchEvent(true);
+                        v.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
+                        from = list.indexOfChild(row);
+                        to = from;
+                        startY = yInList();
+                        dragging = true;
+                        row.setElevation(UiSheetComponents.dp(activity, 8));
+                        row.postOnAnimation(autoScroll);
+                        return true;
+                    case android.view.MotionEvent.ACTION_MOVE:
+                        update();
+                        return true;
+                    case android.view.MotionEvent.ACTION_UP:
+                    case android.view.MotionEvent.ACTION_CANCEL:
+                        dragging = false;
+                        row.setElevation(0f);
+                        for (int i = 0; i < list.getChildCount(); i++) {
+                            list.getChildAt(i).setTranslationY(0f);
+                        }
+                        if (event.getActionMasked() == android.view.MotionEvent.ACTION_UP
+                                && to != from) {
+                            applyDrop(model, from, to, scope, hubHolder[0], liveNativeIds);
+                            onChanged.run();
+                        }
+                        return true;
+                    default:
+                        return false;
+                }
+            }
+        });
+    }
+
+    private static void applyDrop(
+            List<Object> model,
+            int from,
+            int to,
+            MenuHubConfig.Scope scope,
+            MenuHubConfig.State state,
+            List<String> liveNativeIds) {
+        List<Object> moved = new ArrayList<>(model);
+        Object item = moved.remove(from);
+        moved.add(Math.min(to, moved.size()), item);
+
+        List<String> ids = new ArrayList<>();
+        int section = SECTION_TELEGRAM;
+        for (Object o : moved) {
+            if (o instanceof Integer) {
+                section = (Integer) o;
+                continue;
+            }
+            UnifiedHubEntry e = (UnifiedHubEntry) o;
+            ids.add(e.id);
+            if (o == item) {
+                MenuHubConfig.setHidden(state, scope, e.id, section == SECTION_HIDDEN);
+                if (section != SECTION_HIDDEN) {
+                    MenuHubConfig.setPinned(state, scope, e.id, section == SECTION_TELEGRAM);
+                }
+            }
+        }
+        MenuHubConfig.setOrder(state, scope, ids, liveNativeIds);
     }
 
     private static List<HubActionItem> buildNormalUnifiedRows(

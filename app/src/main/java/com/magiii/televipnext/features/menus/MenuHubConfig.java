@@ -794,6 +794,16 @@ public final class MenuHubConfig {
         return true;
     }
 
+    /** Stores a full drag-and-drop order; the default order is stored as "no custom order". */
+    public static void setOrder(State s, Scope scope, List<String> ids, List<String> liveNativeIds) {
+        ScopeState ss = scopeState(s, scope);
+        if (ss == null || ids == null) return;
+        ss.order.clear();
+        if (!ids.equals(buildDefaultOrder(s, scope, liveNativeIds))) {
+            ss.order.addAll(ids);
+        }
+    }
+
     public static RoutingResult resolveRouting(
             State s, Scope scope, List<String> liveIds, List<String> liveNativeIds) {
         if (liveIds == null || liveIds.isEmpty()) {
