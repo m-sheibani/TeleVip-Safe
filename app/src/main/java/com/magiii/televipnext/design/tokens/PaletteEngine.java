@@ -494,15 +494,15 @@ public final class PaletteEngine {
                         tabThumbBorderTop = 0x140F172A;
                     } else {
                         baseBg = 0xFF000000;
-                        cardFillTop = 0xFF0E0E0F;
+                        cardFillTop = 0xFF1A1A1A;
                         cardFillBottom = cardFillTop;
                         cardBorderTop = 0x1EFFFFFF;
                         cardBorderBottom = cardBorderTop;
-                        dialogFillTop = 0xFF0E0E0F;
+                        dialogFillTop = 0xFF1A1A1A;
                         dialogFillBottom = dialogFillTop;
                         dialogBorderTop = 0x24FFFFFF;
                         dialogBorderBottom = dialogBorderTop;
-                        pillFillTop = 0xFF1C1C1E;
+                        pillFillTop = 0xFF262626;
                         pillFillBottom = pillFillTop;
                         pillBorderTop = 0x1FFFFFFF;
                         pillBorderBottom = pillBorderTop;
@@ -838,9 +838,9 @@ public final class PaletteEngine {
 
         if (!light) {
             baseBg = 0xFF000000;
-            cardFillTop = cardFillBottom = 0xFF0E0E0F;
-            dialogFillTop = dialogFillBottom = 0xFF0E0E0F;
-            pillFillTop = pillFillBottom = 0xFF1C1C1E;
+            cardFillTop = cardFillBottom = 0xFF1A1A1A;
+            dialogFillTop = dialogFillBottom = 0xFF1A1A1A;
+            pillFillTop = pillFillBottom = 0xFF262626;
             tabThumbTop = 0xFF262628;
             glowPrimary = glowSecondary = glowTertiary = 0;
         }
@@ -908,6 +908,26 @@ public final class PaletteEngine {
                 ? ContrastGuard.blend(accentBlue, accentSecondary, 0.55f)
                 : accentBlue;
         int switchThumb = 0xFFFFFFFF;
+
+        if (!light) {
+            textPrimary = 0xFFFFFFFF;
+            textSecondary = 0xFF8E8E8E;
+            textTertiary = 0xFF707070;
+            accentBlue = accentSecondary = accentText = 0xFFE6E6E6;
+            onAccentText = 0xFF000000;
+            switchTrackOnStart = switchTrackOnEnd = 0xFF3A95D5;
+            nativeChipBg = 0xFF262626;
+            nativeChipText = 0xFFE6E6E6;
+            nativeChipBorder = 0;
+            surfacePrimary = 0xFF000000;
+            surfaceSecondary = 0xFF1A1A1A;
+            surfaceElevated = 0xFF262626;
+            surfaceDivider = 0;
+            cardBorderTop = cardBorderBottom = 0;
+            dialogBorderTop = dialogBorderBottom = 0;
+            pillBorderTop = pillBorderBottom = 0;
+            tabThumbBorderTop = 0;
+        }
 
         ColorTokens built = new ColorTokens(
                 mat, color, resolvedSpec, light, tinted, backdropActive,

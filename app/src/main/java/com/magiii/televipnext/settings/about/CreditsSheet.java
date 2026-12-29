@@ -186,13 +186,6 @@ public final class CreditsSheet {
                     ui.bindMaster(heroCard);
                     content.addView(heroCard);
 
-                    // 3b. Updates Card (first options section)
-                    View updatesCard = buildUpdatesCard(activity, sheet, p, mediumTf, updateListenerHolder, ui);
-                    LinearLayout.LayoutParams updatesLp = new LinearLayout.LayoutParams(
-                            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                    updatesLp.topMargin = UiSheetComponents.dp(activity, 12);
-                    content.addView(updatesCard, updatesLp);
-
                     // 3c. Experimental Card (only on clients with built-in native equivalents)
                     if (NativeFeatureRegistry.hasAnyForClient(ClientManager.getCurrent())) {
                         View experimentalCard = buildExperimentalCard(activity, sheet, p, mediumTf, onSettingsChanged, ui);
@@ -212,63 +205,13 @@ public final class CreditsSheet {
                     langLp.topMargin = UiSheetComponents.dp(activity, 12);
                     content.addView(languageCard, langLp);
 
-                    // 3e. Supported Clients Card
-                    View clientsCard = buildSupportedClientsCard(activity, sheet, p, mediumTf, boldTf);
-                    ui.bindAction(
-                            clientsCard, OPT_SUPPORTED_CLIENTS,
-                            () -> SupportedClientsSheet.pushInto(activity, sheet, p, mediumTf, boldTf));
-                    LinearLayout.LayoutParams clientsLp = new LinearLayout.LayoutParams(
-                            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                    clientsLp.topMargin = UiSheetComponents.dp(activity, 12);
-                    content.addView(clientsCard, clientsLp);
-
-                    // 3f. Direct Bug Reporting Card
-                    View bugReportCard = buildBugReportCard(activity, sheet, p, mediumTf, supportBot);
-                    ui.bindAction(
-                            bugReportCard, OPT_BUG_REPORT,
-                            () -> BugReportSheet.pushInto(activity, sheet, p, mediumTf, supportBot));
-                    LinearLayout.LayoutParams bugLp = new LinearLayout.LayoutParams(
-                            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                    bugLp.topMargin = UiSheetComponents.dp(activity, 12);
-                    content.addView(bugReportCard, bugLp);
-
-                    // 3g. Data-driven Credits & Links sections + compact Contributors entry row
-                    final FrameLayout contribSlot = new FrameLayout(activity);
-                    LinearLayout.LayoutParams contribSlotLp = new LinearLayout.LayoutParams(
-                            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                    contribSlotLp.topMargin = UiSheetComponents.dp(activity, 12);
-                    content.addView(contribSlot, contribSlotLp);
-                    ui.bindAction(
-                            null, OPT_CONTRIBUTORS,
-                            () -> ContributorsSheet.pushInto(
-                                    activity, sheet, p, mediumTf, boldTf, contributorMeta, specialThanks));
-
-                    if (sections != null) {
-                        for (int i = 0; i < sections.length(); i++) {
-                            JSONObject sec = sections.optJSONObject(i);
-                            if (sec == null) continue;
-                            View card = CreditsItemRenderer.buildSectionCard(
-                                    activity, p, mediumTf, boldTf, sec, dialog, sheet);
-                            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                            lp.topMargin = UiSheetComponents.dp(activity, 12);
-                            content.addView(card, lp);
-                        }
-                    }
-
-                    CreditsItemRenderer.populateContributorsEntrySlot(
-                            contribSlot, activity, sheet, p, mediumTf, boldTf,
-                            ContributorsRepository.getCached(), contributorMeta, specialThanks,
-                            ContributorsRepository.isLoading());
-                    contribListenerHolder[0] = (contributors, loading) -> {
-                        if (dialog.isShowing()) {
-                            CreditsItemRenderer.populateContributorsEntrySlot(
-                                    contribSlot, activity, sheet, p, mediumTf, boldTf,
-                                    contributors, contributorMeta, specialThanks, loading);
-                        }
-                    };
-                    ContributorsRepository.addListener(contribListenerHolder[0]);
-                    ContributorsRepository.refreshIfNeeded();
+                    android.widget.TextView origin = new android.widget.TextView(activity);
+                    origin.setText("Based on TeleVip Next (open source)");
+                    origin.setTextColor(0xFF8E8E8E);
+                    origin.setTextSize(12);
+                    origin.setGravity(android.view.Gravity.CENTER);
+                    origin.setPadding(0, UiSheetComponents.dp(activity, 16), 0, UiSheetComponents.dp(activity, 8));
+                    content.addView(origin);
                 };
 
                 rebuildRootHolder[0].run();

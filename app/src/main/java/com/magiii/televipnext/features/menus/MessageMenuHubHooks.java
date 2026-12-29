@@ -494,7 +494,7 @@ public final class MessageMenuHubHooks {
                 ctx -> ChatSenderSearchHelper.showSenderMediaSheet(
                         ctx.chatFrag, ctx.account, ctx.dialogId, ctx.senderUserId, null)));
 
-        list.removeIf(a -> MenuHubConfig.MSG_AI_ACTIONS.equals(a.id) || MenuHubConfig.MSG_VOICE_STT.equals(a.id));
+        list.removeIf(a -> MenuHubConfig.MSG_AI_ACTIONS.equals(a.id) || MenuHubConfig.MSG_VOICE_STT.equals(a.id) || MenuHubConfig.MSG_VIEW_LYRICS.equals(a.id));
         ACTIONS = Collections.unmodifiableList(list);
         Map<String, MessageMenuAction> byId = new LinkedHashMap<>();
         Map<Integer, MessageMenuAction> byOpt = new LinkedHashMap<>();

@@ -321,7 +321,6 @@ public final class SettingsScreenSchema {
                                 RowSpec.picker(Keys.UploadSpeed,
                                         Keys.SpeedOff, Keys.SpeedFast, Keys.SpeedUltra),
                                 RowSpec.group(Keys.DownloadControls),
-                                RowSpec.sheet(Keys.ProxyScraper),
                                 RowSpec.toggle(Keys.ProxyPauseOnVpn)
                         )),
                 section(Keys.CallsSettings,
