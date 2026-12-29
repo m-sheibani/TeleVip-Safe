@@ -464,7 +464,7 @@ final class MenuHubSheetUi {
         int insetPx = UiSheetComponents.dp(activity, editMode ? 54 : 60);
         int outerPx = UiSheetComponents.dp(activity, editMode ? 12 : 14);
         for (int i = 0; i < items.size(); i++) {
-            if (i > 0) {
+            if (i > 0 && editMode) {
                 parent.addView(createInsetHairline(activity, p, rtl, insetPx, outerPx));
             }
             parent.addView(
@@ -500,7 +500,7 @@ final class MenuHubSheetUi {
         }
 
         View iconWell = buildIconWell(
-                activity, p, rtl, item, editMode ? 32 : 34, editMode ? 6 : 7, disabledStyle);
+                activity, p, rtl, item, editMode ? 32 : 34, editMode ? 6 : 6, disabledStyle, !editMode);
         LinearLayout.LayoutParams iconLp = UiSheetComponents.wrapWrap();
 
         TextView titleTv = new TextView(activity);
@@ -534,12 +534,6 @@ final class MenuHubSheetUi {
             int gap = UiSheetComponents.dp(activity, 12);
             int tailGap = UiSheetComponents.dp(activity, 8);
             if (rtl) {
-                if (pinIndicator != null) {
-                    LinearLayout.LayoutParams pLp = new LinearLayout.LayoutParams(
-                            UiSheetComponents.dp(activity, 26), UiSheetComponents.dp(activity, 26));
-                    pLp.rightMargin = tailGap;
-                    row.addView(pinIndicator, pLp);
-                }
                 if (pillTv != null) {
                     LinearLayout.LayoutParams bLp = UiSheetComponents.wrapWrap();
                     bLp.rightMargin = tailGap;
@@ -556,12 +550,6 @@ final class MenuHubSheetUi {
                     LinearLayout.LayoutParams bLp = UiSheetComponents.wrapWrap();
                     bLp.leftMargin = tailGap;
                     row.addView(pillTv, bLp);
-                }
-                if (pinIndicator != null) {
-                    LinearLayout.LayoutParams pLp = new LinearLayout.LayoutParams(
-                            UiSheetComponents.dp(activity, 26), UiSheetComponents.dp(activity, 26));
-                    pLp.leftMargin = tailGap;
-                    row.addView(pinIndicator, pLp);
                 }
             }
 
@@ -750,7 +738,8 @@ final class MenuHubSheetUi {
             HubActionItem item,
             int sizeDp,
             int innerPadDp,
-            boolean disabledStyle) {
+            boolean disabledStyle,
+            boolean flat) {
         int boxPx = UiSheetComponents.dp(activity, sizeDp);
         FrameLayout container = new FrameLayout(activity);
         if (disabledStyle) {
@@ -760,7 +749,9 @@ final class MenuHubSheetUi {
         int rawTint = item.isTelegramNative
                 ? TELEGRAM_BRAND_BLUE
                 : (item.danger ? p.tokens.dangerRed : item.accentColor);
-        int iconTint = normalizeIconTint(p, rawTint);
+        int iconTint = flat
+                ? (item.danger ? p.tokens.dangerRed : p.textSecondary)
+                : normalizeIconTint(p, rawTint);
 
         ImageView mainIcon = new ImageView(activity);
         int pad = UiSheetComponents.dp(activity, innerPadDp);
@@ -777,11 +768,11 @@ final class MenuHubSheetUi {
                 ContrastGuard.withAlpha(
                         rawTint,
                         disabledStyle ? (p.light ? 24 : 36) : (p.light ? 42 : 64)));
-        mainIcon.setBackground(wellBg);
+        if (!flat) mainIcon.setBackground(wellBg);
         mainIcon.setImageDrawable(resolveActionDrawable(activity, item, iconTint));
         container.addView(mainIcon, new FrameLayout.LayoutParams(boxPx, boxPx));
 
-        if (item.isTelegramNative) {
+        if (!flat && item.isTelegramNative) {
             int badgeSize = UiSheetComponents.dp(activity, 13);
             ImageView tgCornerBadge = new ImageView(activity);
             tgCornerBadge.setScaleType(ImageView.ScaleType.FIT_CENTER);
@@ -1585,6 +1576,15 @@ final class MenuHubSheetUi {
      * with inline Hidden restore; Normal mode splits live items into Card 1 (In-Hub) and
      * Card 2 (Pinned), with inline collapsed Hidden on the last active card.
      */
+    private static final int PRIMARY_LIMIT = 5;
+    private static final String[] PRIMARY_MESSAGE_IDS = {
+            MenuHubConfig.MSG_SAVE_TO_SAVED,
+            MenuHubConfig.MSG_FORWARD_NO_QUOTE,
+            MenuHubConfig.MSG_REPEAT,
+            MenuHubConfig.MSG_COPY_PART,
+            MenuHubConfig.MSG_BOOKMARK,
+    };
+
     static void renderUnifiedHubContent(
             Activity activity,
             UiBottomSheet sheet,
@@ -1790,92 +1790,108 @@ final class MenuHubSheetUi {
             pinned.sort(byOrder);
             hidden.sort(byOrder);
 
-            LinearLayout lastCard = null;
-            boolean hasNotEnabled = notEnabledItems != null && !notEnabledItems.isEmpty();
-            if (!inHub.isEmpty() || (pinned.isEmpty() && (!hidden.isEmpty() || !hasNotEnabled))) {
-                LinearLayout hubCard = createBrandGroupCard(
-                        activity, p, mediumTf, rtl,
-                        PopupMenuStyler.HUB_BRAND_TITLE, true, 0, 0,
-                        String.valueOf(inHub.size()), null);
-                if (!inHub.isEmpty()) {
-                    addActionList(activity, sheet, p, mediumTf, rtl, hubCard,
-                            buildNormalUnifiedRows(inHub, scope, hubHolder, onAfterMutation, rerender),
-                            false, false);
-                } else {
-                    addInlineCardHint(activity, hubCard, p, rtl, Translator.get(Keys.MenuHubAllHiddenHint));
-                }
-                sheet.content.addView(hubCard,
-                        hasContentAbove ? UiSheetComponents.topMarginLp(activity, 10) : UiSheetComponents.matchWrap());
-                hasContentAbove = true;
-                lastCard = hubCard;
+            List<UnifiedHubEntry> primary = new ArrayList<>(PRIMARY_LIMIT);
+            List<UnifiedHubEntry> candidates = new ArrayList<>(inHub);
+            candidates.addAll(pinned);
+            // Items the user pinned by hand always come first.
+            MenuHubConfig.State st = hubHolder[0];
+            for (UnifiedHubEntry e : pinned) {
+                if (!MenuHubConfig.defaultPinned(scope, e.id)) primary.add(e);
             }
+            if (scope == MenuHubConfig.Scope.MESSAGE
+                    && MenuHubConfig.countCustomizations(st, scope) == 0) {
+                for (String id : PRIMARY_MESSAGE_IDS) {
+                    for (UnifiedHubEntry e : candidates) {
+                        if (id.equals(e.id) && !primary.contains(e)) primary.add(e);
+                    }
+                }
+            }
+            for (UnifiedHubEntry e : candidates) {
+                if (primary.size() >= PRIMARY_LIMIT) break;
+                if (!primary.contains(e)) primary.add(e);
+            }
+            List<UnifiedHubEntry> more = new ArrayList<>(candidates);
+            more.removeAll(primary);
 
-            if (!pinned.isEmpty()) {
-                LinearLayout pinnedCard = createPinnedGroupCard(
-                        activity, p, mediumTf, rtl,
-                        Translator.get(Keys.MenuHubPinned),
-                        String.valueOf(pinned.size()));
-                addActionList(activity, sheet, p, mediumTf, rtl, pinnedCard,
-                        buildNormalUnifiedRows(pinned, scope, hubHolder, onAfterMutation, rerender),
+            LinearLayout card = UiSheetComponents.createCard(activity, p);
+            if (!primary.isEmpty()) {
+                addActionList(activity, sheet, p, mediumTf, rtl, card,
+                        buildNormalUnifiedRows(primary, scope, hubHolder, onAfterMutation, rerender),
                         false, false);
-                sheet.content.addView(pinnedCard,
-                        hasContentAbove ? UiSheetComponents.topMarginLp(activity, 10) : UiSheetComponents.matchWrap());
-                hasContentAbove = true;
-                lastCard = pinnedCard;
+            } else if (!hidden.isEmpty()) {
+                addInlineCardHint(activity, card, p, rtl, Translator.get(Keys.MenuHubAllHiddenHint));
             }
 
-            if (!hidden.isEmpty() && lastCard != null) {
-                List<HubActionItem> hiddenRows = new ArrayList<>(hidden.size());
-                for (UnifiedHubEntry entry : hidden) {
-                    hiddenRows.add(HubActionItem.builder(entry.label, entry.accentColor)
-                            .badge(entry.badgeText)
-                            .disabledSettingKey(entry.disabledSettingKey)
-                            .directIcon(entry.directIconRes)
-                            .directDrawable(entry.directDrawable)
-                            .icons(entry.iconNames, entry.fallbackVectorIcon)
-                            .brandGhost(entry.useBrandGhost)
-                            .danger(entry.danger)
-                            .telegramNative(entry.isTelegramNative)
-                            .onClick(entry.onClick)
-                            .build());
-                }
-                addInlineDisabledSection(
-                        activity, sheet, p, mediumTf, rtl, lastCard,
-                        scopeKey + "_normal_hidden", hiddenRows, false, false, expandState);
-            }
+            boolean hasNotEnabled = notEnabledItems != null && !notEnabledItems.isEmpty();
+            if (!more.isEmpty() || !hidden.isEmpty() || hasNotEnabled) {
+                card.addView(createFullHairline(activity, p));
+                LinearLayout moreRow = new LinearLayout(activity);
+                moreRow.setLayoutDirection(rtl ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
+                moreRow.setGravity(Gravity.CENTER_VERTICAL);
+                moreRow.setMinimumHeight(UiSheetComponents.dp(activity, 48));
+                int padH = UiSheetComponents.dp(activity, 14);
+                moreRow.setPadding(padH, 0, padH, 0);
+                moreRow.setBackground(UiDesign.createRowRipple(p.ripple));
+                TextView moreTv = new TextView(activity);
+                moreTv.setText("More");
+                moreTv.setTextColor(p.textPrimary);
+                moreTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14.5f);
+                moreTv.setTypeface(mediumTf);
+                moreTv.setPaddingRelative(UiSheetComponents.dp(activity, 46), 0, 0, 0);
+                moreRow.addView(moreTv, new LinearLayout.LayoutParams(
+                        0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+                ImageView chevron = new ImageView(activity);
+                chevron.setImageDrawable(UiVectorIcons.chevronDown(p.textSecondary));
+                moreRow.addView(chevron, new LinearLayout.LayoutParams(
+                        UiSheetComponents.dp(activity, 18), UiSheetComponents.dp(activity, 18)));
+                card.addView(moreRow, UiSheetComponents.matchWrap());
 
-            if (hasNotEnabled) {
-                List<DrawerSection> notEnabledSections = new ArrayList<>(1);
-                List<HubActionItem> promptRows = new ArrayList<>(notEnabledItems.size());
-                for (UnifiedHubEntry entry : notEnabledItems) {
-                    promptRows.add(HubActionItem.builder(entry.label, entry.accentColor)
-                            .disabledSettingKey(entry.disabledSettingKey)
-                            .directIcon(entry.directIconRes)
-                            .directDrawable(entry.directDrawable)
-                            .icons(entry.iconNames, entry.fallbackVectorIcon)
-                            .brandGhost(entry.useBrandGhost)
-                            .danger(entry.danger)
-                            .build());
-                }
-                notEnabledSections.add(new DrawerSection(
-                        scopeKey + "_not_enabled",
-                        Translator.get(Keys.MenuHubNotEnabled),
-                        null,
-                        false,
-                        p.textMuted,
-                        UiVectorIcons.ICON_UI,
-                        promptRows.size(),
-                        body -> addActionList(activity, sheet, p, mediumTf, rtl, body, promptRows, false, true)));
-                addExpandableDrawersCard(
-                        activity, sheet, p, mediumTf, rtl, notEnabledSections, expandState, false, hasContentAbove);
-                hasContentAbove = true;
+                String moreKey = scopeKey + "_more";
+                attachExpandableAccordion(activity, p, card, moreRow, chevron, moreKey,
+                        isInitiallyExpanded(expandState, moreKey, false), expandState, body -> {
+                            addActionList(activity, sheet, p, mediumTf, rtl, body,
+                                    buildNormalUnifiedRows(more, scope, hubHolder, onAfterMutation, rerender),
+                                    false, false);
+                            if (!hidden.isEmpty()) {
+                                List<HubActionItem> hiddenRows = new ArrayList<>(hidden.size());
+                                for (UnifiedHubEntry entry : hidden) {
+                                    hiddenRows.add(HubActionItem.builder(entry.label, entry.accentColor)
+                                            .badge(entry.badgeText)
+                                            .disabledSettingKey(entry.disabledSettingKey)
+                                            .directIcon(entry.directIconRes)
+                                            .directDrawable(entry.directDrawable)
+                                            .icons(entry.iconNames, entry.fallbackVectorIcon)
+                                            .brandGhost(entry.useBrandGhost)
+                                            .danger(entry.danger)
+                                            .telegramNative(entry.isTelegramNative)
+                                            .onClick(entry.onClick)
+                                            .build());
+                                }
+                                addInlineDisabledSection(activity, sheet, p, mediumTf, rtl, body,
+                                        scopeKey + "_normal_hidden", hiddenRows, false, false, expandState);
+                            }
+                            if (hasNotEnabled) {
+                                List<HubActionItem> promptRows = new ArrayList<>(notEnabledItems.size());
+                                for (UnifiedHubEntry entry : notEnabledItems) {
+                                    promptRows.add(HubActionItem.builder(entry.label, entry.accentColor)
+                                            .disabledSettingKey(entry.disabledSettingKey)
+                                            .directIcon(entry.directIconRes)
+                                            .directDrawable(entry.directDrawable)
+                                            .icons(entry.iconNames, entry.fallbackVectorIcon)
+                                            .brandGhost(entry.useBrandGhost)
+                                            .danger(entry.danger)
+                                            .build());
+                                }
+                                addActionList(activity, sheet, p, mediumTf, rtl, body, promptRows, false, true);
+                            }
+                        });
             }
+            sheet.content.addView(card,
+                    hasContentAbove ? UiSheetComponents.topMarginLp(activity, 10) : UiSheetComponents.matchWrap());
 
             if (bottomDrawers != null) {
                 bottomDrawers.run();
             }
-
-            addPinHintFooter(activity, sheet, p);
         }
 
         if (isReRender) {
