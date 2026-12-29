@@ -63,11 +63,11 @@ public final class ScreenPrivacyConfig {
     }
 
     private static final String[] SAMPLE_SENTENCES = {
-            "Sample message text for previewing the chat layout cleanly.",
-            "Checking theme colors, spacing, and bubble alignment here.",
-            "This placeholder keeps the same message height and wrap.",
-            "Neutral preview line for bug reports and UI screenshots.",
-            "Layout verification message without any personal content."
+            "این یک متن نمونه برای نمایش ظاهر گفتگو است.",
+            "رنگ‌ها، فاصله‌ها و چیدمان پیام‌ها اینجا دیده می‌شوند.",
+            "این متن جایگزین، اندازهٔ پیام را حفظ می‌کند.",
+            "یک خط خنثی برای گرفتن تصویر از صفحه.",
+            "این نوشته هیچ اطلاعات شخصی در خود ندارد."
     };
 
     private static final Pattern PATTERN_COUNTER =
@@ -306,13 +306,13 @@ public final class ScreenPrivacyConfig {
         int num = (int) (Math.floorMod(mix64(entityId), 99L) + 1L);
         String prefix;
         if (isChannel) {
-            prefix = "Channel";
+            prefix = "کانال";
         } else if (isGroup) {
-            prefix = "Group";
+            prefix = "گروه";
         } else if (isBot) {
-            prefix = "Bot";
+            prefix = "ربات";
         } else {
-            prefix = "User";
+            prefix = "کاربر";
         }
         return String.format(Locale.US, "%s #%02d", prefix, num);
     }
